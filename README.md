@@ -45,10 +45,10 @@ personajes de ejemplo y el hardware están en el libro, que necesitas para jugar
 
 En Foundry o The Forge, instala un sistema con esta URL de manifiesto:
 
-`https://github.com/IonaAtt/battletech-foundry/releases/latest/download/system.json`
+`https://github.com/IonaAtt/mechwarrior-destiny-foundry/releases/latest/download/system.json`
 
-> Si tenías instalado el antiguo sistema "BattleTech (no oficial)", desinstálalo antes: este es un
-> sistema distinto (id `mechwarrior-destiny-unofficial`) y sus mundos no son compatibles.
+> Si tenías instalado el antiguo sistema "BattleTech (no oficial)", desinstálalo: este es otro sistema
+> (id `mechwarrior-destiny-unofficial`) y sus mundos no son compatibles.
 
 ## Publicar una versión nueva
 
