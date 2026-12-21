@@ -6,6 +6,8 @@ import { defaultLocations } from "../data/hardware.mjs";
 import { rangedAttack, physicalAttack, rollCrewTest } from "../rolls.mjs";
 import { jump, endNarration, standUp, eject, repairAll } from "../hardware-actions.mjs";
 import { fall } from "../chat/damage.mjs";
+import * as TW from "../tabletop.mjs";
+import { TW_SECTIONS } from "../rules/tabletop.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -37,7 +39,16 @@ export class HardwareSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       toggleGroup: HardwareSheet.#onToggleGroup,
       resetLocations: HardwareSheet.#onResetLocations,
       openPilot: HardwareSheet.#onOpenPilot,
-      toggleStatus: HardwareSheet.#onToggleStatus
+      toggleStatus: HardwareSheet.#onToggleStatus,
+      twFire: HardwareSheet.#onTwFire,
+      twPsr: HardwareSheet.#onTwPsr,
+      twHeat: HardwareSheet.#onTwHeat,
+      twCrit: HardwareSheet.#onTwCrit,
+      twCool: HardwareSheet.#onTwCool,
+      twAddWeapon: HardwareSheet.#onTwAddWeapon,
+      twDeleteWeapon: HardwareSheet.#onTwDeleteWeapon,
+      twAddSections: HardwareSheet.#onTwAddSections,
+      twRepair: HardwareSheet.#onTwRepair
     }
   };
 
@@ -96,7 +107,15 @@ export class HardwareSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const gunnery = system.crewBonus("gunnery");
     const piloting = system.defenseBonus();
-    const tabs = tabClasses(this, ["combat", "setup", "notes"], "combat");
+    const tabs = tabClasses(this, ["combat", "setup", "tabletop", "notes"], "combat");
+    const twSections = system.tw.sections.map((sec, index) => ({
+      ...sec,
+      index,
+      label: i18n(`MWD.TWLoc.${sec.key}`),
+      hasRear: sec.rear !== null && sec.rear !== undefined,
+      destroyed: sec.structureMax > 0 && sec.structure <= 0
+    }));
+    const twWeapons = system.tw.weapons.map((w, index) => ({ ...w, index }));
 
     return Object.assign(context, {
       actor,
@@ -110,6 +129,10 @@ export class HardwareSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       isPersonal: type === "personal",
       locations,
       groups,
+      twSections,
+      twWeapons,
+      pilotTW: pilot?.system.tw ?? null,
+      twConfigOptions: { biped: i18n("MWD.TW.Biped"), quad: i18n("MWD.TW.Quad"), tripod: i18n("MWD.TW.Tripod"), lam: "LAM", quadvee: "QuadVee" },
       heat,
       pilot: pilot ? { id: pilot.id, name: pilot.name, img: pilot.img } : null,
       pilotOptions,
@@ -157,11 +180,81 @@ export class HardwareSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       delete data.ammoFlags;
     }
     if ("pilot" in sys && !sys.pilot) sys.pilot = null;
+    // TW record: arrays edited one row at a time.
+    if (sys.tw) {
+      for (const key of ["sections", "weapons"]) {
+        const rows = sys.tw[key];
+        if (!rows || Array.isArray(rows)) continue;
+        const current = foundry.utils.deepClone(this.document.system._source.tw[key]);
+        for (const [index, changes] of Object.entries(rows)) {
+          if (current[Number(index)]) Object.assign(current[Number(index)], changes);
+        }
+        sys.tw[key] = current;
+      }
+    }
     data.system = sys;
     return data;
   }
 
   /* ---------------------------------------- */
+
+  /* Tabletop Integration ------------------------ */
+
+  static async #onTwFire(event, target) {
+    const weapon = this.document.system.tw.weapons[Number(target.dataset.index)];
+    if (weapon) return TW.twAttack(this.document, weapon);
+  }
+
+  static #onTwPsr() { return TW.twPilotingRoll(this.document); }
+  static #onTwHeat() { return TW.twHeatRoll(this.document); }
+  static #onTwCrit() { return TW.twCritRoll(this.document); }
+
+  /** End of turn: heat sinks take away their dissipation. */
+  static async #onTwCool() {
+    const tw = this.document.system.tw;
+    await this.document.update({ "system.tw.heat": Math.max(0, tw.heat - tw.dissipation) });
+  }
+
+  static async #onTwAddWeapon() {
+    const weapons = [...this.document.system._source.tw.weapons, { name: game.i18n.localize("MWD.TW.Weapon"), short: 3, medium: 6, long: 9, damage: 5, heat: 3 }];
+    await this.document.update({ "system.tw.weapons": weapons });
+  }
+
+  static async #onTwDeleteWeapon(event, target) {
+    const weapons = [...this.document.system._source.tw.weapons];
+    weapons.splice(Number(target.dataset.index), 1);
+    await this.document.update({ "system.tw.weapons": weapons });
+  }
+
+  /** Empty sections for the chassis (units not imported from .mtf). */
+  static async #onTwAddSections() {
+    const tw = this.document.system.tw;
+    if (tw.sections.length) {
+      const ok = await foundry.applications.api.DialogV2.confirm({
+        window: { title: game.i18n.localize("MWD.TW.CreateSections") },
+        content: `<p>${game.i18n.localize("MWD.TW.CreateSectionsConfirm")}</p>`,
+        rejectClose: false
+      });
+      if (!ok) return;
+    }
+    const keys = TW_SECTIONS[tw.config] ?? TW_SECTIONS.biped;
+    const sections = keys.map((key) => ({
+      key, armor: 0, armorMax: 0, structure: 0, structureMax: 0,
+      rear: ["ct", "lt", "rt"].includes(key) ? 0 : null, rearMax: ["ct", "lt", "rt"].includes(key) ? 0 : null
+    }));
+    await this.document.update({ "system.tw.sections": sections });
+  }
+
+  /** Back to full armor and structure; with no maximum yet, the current values become the maximum. */
+  static async #onTwRepair() {
+    const sections = this.document.system._source.tw.sections.map((s) => {
+      const armorMax = s.armorMax || s.armor;
+      const structureMax = s.structureMax || s.structure;
+      const rearMax = s.rear === null ? null : (s.rearMax || s.rear);
+      return { ...s, armorMax, armor: armorMax, structureMax, structure: structureMax, rearMax, rear: rearMax };
+    });
+    await this.document.update({ "system.tw.sections": sections, "system.tw.heat": 0 });
+  }
 
   static async #onFire(event, target) {
     const item = this.document.items.get(target.closest("[data-item-id]")?.dataset.itemId);

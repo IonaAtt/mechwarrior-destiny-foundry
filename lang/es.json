@@ -11,7 +11,8 @@
       "weapon": "Arma personal",
       "armor": "Armadura",
       "gear": "Objeto de inventario",
-      "weaponGroup": "Grupo de armas"
+      "weaponGroup": "Grupo de armas",
+      "spa": "Special Pilot Ability"
     }
   },
   "MWD": {
@@ -233,7 +234,9 @@
       "weapon": "Nueva arma",
       "armor": "Nueva armadura",
       "gear": "Nuevo objeto",
-      "weaponGroup": "Nuevo grupo de armas"
+      "weaponGroup": "Nuevo grupo de armas",
+      "hardware": "Nueva unidad",
+      "spa": "Nueva SPA"
     },
     "Life": {
       "faction": "Facción",
@@ -250,7 +253,8 @@
       "Story": "Historia",
       "Notes": "Notas",
       "Combat": "Combate",
-      "Setup": "Configurar"
+      "Setup": "Configurar",
+      "Tabletop": "Total Warfare"
     },
     "SheetName": {
       "Character": "Hoja de personaje (MW: Destiny)",
@@ -522,7 +526,653 @@
       "Unconscious": "El piloto está inconsciente.",
       "GroupDestroyed": "Ese grupo de armas está destruido.",
       "NoJumpJets": "Esta unidad no tiene retros de salto.",
-      "AlreadyJumped": "Ya has saltado en esta narración."
+      "AlreadyJumped": "Ya has saltado en esta narración.",
+      "NoPilot": "Esta unidad no tiene piloto asignado."
+    },
+    "Import": {
+      "Button": "Importar .mtf",
+      "Title": "Importar 'Mechs de MegaMek (.mtf)",
+      "Hint": "Elige uno o varios archivos .mtf de MegaMek. Cada uno crea una unidad de Destiny convertida con las reglas de conversión de hardware (pp. 79–82).",
+      "Note": "El daño y el calor siguen las fórmulas del libro. Los perfiles de alcance y el daño base de los lanzamisiles de racimo son una estimación: revísalos con la tabla del libro. La ficha TW completa se guarda en la pestaña Total Warfare.",
+      "Done": "{count} unidad(es) importada(s).",
+      "Error": "No se pudo importar {file}: {error}",
+      "FlamerNote": "Lanzallamas: 1 de daño o H (a elegir)"
+    },
+    "TW": {
+      "TabHint": "Para jugar una batalla con las reglas de Total Warfare o Alpha Strike usando este personaje (Tabletop Integration, pp. 175–194).",
+      "HwHint": "Ficha de Total Warfare de la unidad para el modo tablero. El importador .mtf la rellena; también puedes escribirla a mano.",
+      "Gunnery": "Gunnery TW",
+      "Piloting": "Piloting TW",
+      "ASSkill": "Skill AS",
+      "Specialty": "Especialidad",
+      "PlotPoints": "Plot Points TW",
+      "SpendPlot": "Gastar Plot Point (TW/AS)",
+      "Rolls": "Tiradas de TW",
+      "Attack": "Disparar",
+      "AttackTitle": "Ataque TW: {name}",
+      "Weapon": "Arma",
+      "Dmg": "daño",
+      "Min": "mín.",
+      "SpasInPlay": "SPAs que cuentan",
+      "AttackerMove": "Movimiento del atacante",
+      "Move": {
+        "stationary": "Quieto",
+        "walked": "Andó",
+        "ran": "Corrió",
+        "jumped": "Saltó"
+      },
+      "Prone": "Atacante tumbado",
+      "TargetHexes": "Hexágonos que movió el objetivo",
+      "TargetJumped": "El objetivo saltó",
+      "Distance": "Distancia (hexágonos)",
+      "RangeBand": "Alcance",
+      "Range": {
+        "short": "Corto",
+        "medium": "Medio",
+        "long": "Largo",
+        "extreme": "Extremo"
+      },
+      "Terrain": "Terreno y cobertura",
+      "Heat": "Calor",
+      "TargetArc": "Lado del objetivo que recibe el disparo",
+      "Arc": {
+        "front": "Frontal",
+        "left": "Izquierdo",
+        "right": "Derecho",
+        "rear": "Trasero"
+      },
+      "Secondary": "Objetivo",
+      "Primary": "Principal",
+      "SecondaryFront": "Secundario en el arco frontal",
+      "SecondarySide": "Secundario en un lateral o detrás",
+      "Immobile": "Objetivo inmóvil (apagado, piloto inconsciente)",
+      "Indirect": "Fuego indirecto",
+      "Spotter": "Modificador del observador (su movimiento, +1 si disparó)",
+      "AimedShot": "Disparo apuntado a",
+      "NoAim": "No apuntar",
+      "AimHint": "Disparo apuntado: contra un objetivo inmóvil, o contra uno activo con ordenador de tiro, Marksman o Sharpshooter (+3, nunca a la cabeza). Si impacta, 6–8 en 2D6 da en la localización elegida.",
+      "CantAim": "Para apuntar a un objetivo activo hace falta ordenador de tiro, Marksman, Sharpshooter o Cluster Hitter.",
+      "NoHeadAim": "Solo se puede apuntar a la cabeza de un objetivo inmóvil.",
+      "AimedAt": "Apuntado a {loc}",
+      "AimedHit": "2D6 {r}: da en {loc}, la localización elegida",
+      "AimedMiss": "2D6 {r}: no da donde apuntaba; tabla normal: {loc}",
+      "NotUsed": "No se usa",
+      "BloodTarget": "Contra su objetivo elegido (–1)",
+      "BloodOther": "Contra otro objetivo (+2)",
+      "ClusterFocus": "Ataque concentrado de Cluster Hitter (todo a una localización)",
+      "ClusterOther": "Otro modificador a la tabla de racimos (Artemis…)",
+      "InEnvironment": "En su entorno ({env}): –1 al ataque",
+      "ClusterLine": "Racimos 2D6 {r} ({mod}): {hits} de {size}",
+      "DamageAt": "{n} de daño:",
+      "Rear": "trasera",
+      "TAC": "posible crítico (TAC)",
+      "SharpshooterCrit": "Crítico extra de Sharpshooter: 2D6 {r} → {result}",
+      "HumanTRONote": "Human TRO: +1 a las tiradas de críticos de este ataque.",
+      "HeatNote": "+{n} de calor (total {total}).",
+      "Mod": {
+        "attackerMove": "Movimiento del atacante",
+        "prone": "Tumbado",
+        "targetMove": "Movimiento del objetivo",
+        "range": "Alcance",
+        "minRange": "Alcance mínimo",
+        "terrain": "Terreno",
+        "heat": "Calor",
+        "secondary": "Objetivo secundario",
+        "indirect": "Fuego indirecto",
+        "immobile": "Objetivo inmóvil",
+        "aimed": "Disparo apuntado",
+        "aimedHead": "Apuntado a la cabeza",
+        "targetingComputer": "Ordenador de tiro",
+        "weaponSpecialist": "Weapon Specialist",
+        "bloodStalker": "Blood Stalker",
+        "other": "Otros"
+      },
+      "TargetNumber": "Necesita",
+      "PlotReroll": "Repetir (Plot Point)",
+      "PlotBoost": "+1 (Plot Point)",
+      "LuckyReroll": "Repetir con Lucky",
+      "LogReroll": "{name} gastó un Plot Point para repetir la tirada.",
+      "LogBoost": "{name} gastó un Plot Point para sumar +1.",
+      "LogLucky": "{name} repitió la tirada con Lucky.",
+      "PSRTitle": "Tirada de Pilotaje",
+      "Reason": "Motivo",
+      "PSR": {
+        "fall": "Evitar caer",
+        "damage20": "20 o más puntos de daño en una fase",
+        "kick": "Recibir una patada, empujón o carga",
+        "skid": "Evitar derrapar",
+        "terrain": "Terreno difícil",
+        "standUp": "Levantarse",
+        "other": "Otra"
+      },
+      "PSRMods": "Modificadores de la tirada (daños, terreno…)",
+      "PSRHint": "Marca las SPAs que se aplican a esta tirada en concreto.",
+      "Half": "mitad del penalizador",
+      "WhenFall": "caídas y daño por caída",
+      "WhenSkid": "derrapes y deslizamientos",
+      "WhenQuad": "'Mech cuadrúpedo",
+      "WhenTerrain": "en su terreno",
+      "WhenEnvironment": "en su entorno",
+      "Consciousness": "Consciencia",
+      "ConTitle": "Tirada de consciencia ({n} de daño)",
+      "ConNext": "Consciencia:",
+      "Conscious": "Sigue consciente",
+      "Unconscious": "Inconsciente",
+      "NoPilotDamage": "El piloto no tiene daño.",
+      "PilotKilled": "{name} muere por el daño recibido.",
+      "Dead": "Muerto",
+      "HeatTitle": "Tirada de calor",
+      "HeatCheck": "Tirada",
+      "AvoidShutdown": "Evitar el apagado",
+      "AvoidAmmo": "Evitar que explote la munición",
+      "NoHeatRoll": "Con este calor no hace falta tirar.",
+      "BaseTarget": "Objetivo de la tabla: {n}",
+      "EndTurnHeat": "Fin de turno: disipar calor",
+      "CritTitle": "Posibilidad de crítico",
+      "Location": "Localización",
+      "NoCrit": "Ningún crítico",
+      "CritN": "{n} crítico(s): tira en la tabla de críticos",
+      "BlownOff": "¡Extremidad o cabeza arrancada!",
+      "PilotDamage": "Daño al piloto",
+      "AddHit": "Recibir daño",
+      "CrewStunned": "Tripulación aturdida",
+      "LoseSpa": "SPA perdida",
+      "LoseSpaText": "Cada punto de daño (o Crew Stunned) hace perder una SPA hasta que se cure entre partidas. Elige cuál.",
+      "Lose": "Perder",
+      "SpaLost": "{name} pierde {spa} hasta que se cure.",
+      "Spas": "Special Pilot Abilities",
+      "Spa": "SPA",
+      "AddSpa": "Añadir SPA",
+      "NoSpas": "Sin SPAs.",
+      "SpaCustom": "Otra (personalizada)",
+      "SpaGroup": {
+        "general": "Generales",
+        "terrain": "Terrain Master",
+        "air": "Solo unidades aéreas",
+        "infantry": "Solo infantería"
+      },
+      "SpaBudget": "Gastados {cp} de {max} CP; {n} de {maxN} SPAs (según el nivel de experiencia).",
+      "LuckyCp": "CP (solo Lucky: 1–4)",
+      "SpaChoice": "Elección",
+      "SpaChoiceHint": "Lo que pide la SPA: el arma de Weapon Specialist o Sandblaster (p. ej. «Medium Laser»), el alcance de Range Master (medium, long o extreme), el entorno de Environmental Specialist o el tipo de unidad de Human TRO.",
+      "LuckyLeft": "Repeticiones que quedan",
+      "LostToggle": "Perdida por daño",
+      "OverBudget": "Este personaje tiene más SPAs o CP de los que permite su nivel de experiencia.",
+      "SpaConflict": "{a} no se puede combinar con {b}.",
+      "Refs": "Reglas",
+      "SpaBook": "Texto completo en el libro, p. 178–188",
+      "Units": {
+        "any": "Cualquier unidad",
+        "mech": "'Mechs y ProtoMechs",
+        "vehicle": "Vehículos de combate terrestres",
+        "mechAero": "'Mechs y cazas aeroespaciales",
+        "nonInfantry": "Cualquier unidad salvo infantería",
+        "nonAir": "Cualquier unidad no aérea",
+        "air": "Unidades aéreas",
+        "infantry": "Infantería"
+      },
+      "SecondarySkills": "Habilidades secundarias",
+      "SecondaryTitle": "Habilidad secundaria",
+      "SecondaryHint": "Test normal de Destiny con –1 por cada casilla de daño al piloto. Si sale bien: +1 (efecto positivo) o –1 (negativo) a las tiradas principales del objetivo durante dos turnos, o un efecto narrativo. Una por turno; no se acumulan.",
+      "AfterBattle": "Después de la batalla",
+      "BattleXP": "Battle XP",
+      "BattleXPHave": "Battle XP disponible: {n}",
+      "EarnXP": "Ganar Battle XP",
+      "XPEarned": "{name} gana {n} Battle XP.",
+      "Add": "Añadir",
+      "Apply": "Aplicar",
+      "XP": {
+        "survived": "Sobrevivió a la misión",
+        "lightMech": "'Mechs ligeros destruidos",
+        "mediumMech": "'Mechs medios destruidos",
+        "heavyMech": "'Mechs pesados destruidos",
+        "assaultMech": "'Mechs de asalto destruidos",
+        "lightVehicle": "Vehículos ligeros destruidos",
+        "mediumVehicle": "Vehículos medios destruidos",
+        "heavyVehicle": "Vehículos pesados destruidos",
+        "assaultVehicle": "Vehículos de asalto destruidos",
+        "lightFighter": "Cazas ligeros destruidos",
+        "mediumFighter": "Cazas medios destruidos",
+        "heavyFighter": "Cazas pesados destruidos",
+        "infantry": "Escuadras o pelotones de infantería destruidos",
+        "crippled": "Objetivos lisiados (TW p. 258)",
+        "retreated": "Enemigos que obligó a retirarse",
+        "objective": "Objetivos destruidos o asegurados",
+        "sharedAdjust": "Ajuste por muertes compartidas (±)",
+        "unused": "Plot Points sin gastar: {n} → +{xp} Battle XP (y se pierden).",
+        "sharedHint": "Una muerte compartida se divide entre los personajes y se redondea hacia abajo (mínimo 1). Resta aquí lo que corresponda."
+      },
+      "PostBattle": "Acciones post-batalla",
+      "PB": {
+        "action": "Acción",
+        "amount": "Cantidad (casillas a curar, CP de la SPA o coste de reparación base)",
+        "hint": "Las reparaciones, compras y rescates no cambian la ficha del 'Mech: solo descuentan la Battle XP. Rebuild y Salvage usan como cantidad el coste de reparación de esa unidad.",
+        "pay": "Pagar",
+        "heal": "Curar al piloto (1 por cada 2 casillas; todas: {n})",
+        "improve": "Mejorar {skill} de Destiny en +1 ({n} Battle XP)",
+        "buySpa": "Comprar una SPA (CP × 5)",
+        "rebuild": "Reconstruir unidad destruida (reparación + 1)",
+        "salvage": "Rescatar una unidad (reparación ÷ 2, hacia arriba)",
+        "rearm": "Rearmar",
+        "repairLightMediumMech": "Reparar 'Mech ligero o medio",
+        "repairHeavyAssaultMech": "Reparar 'Mech pesado o de asalto",
+        "repairLightMediumVehicle": "Reparar vehículo ligero o medio",
+        "repairHeavyAssaultVehicle": "Reparar vehículo pesado o de asalto",
+        "repairLightFighter": "Reparar caza ligero",
+        "repairMediumFighter": "Reparar caza medio",
+        "repairHeavyFighter": "Reparar caza pesado",
+        "buyLightMech": "Comprar 'Mech ligero",
+        "buyMediumMech": "Comprar 'Mech medio",
+        "buyHeavyMech": "Comprar 'Mech pesado",
+        "buyAssaultMech": "Comprar 'Mech de asalto",
+        "buyLightVehicle": "Comprar vehículo ligero",
+        "buyMediumVehicle": "Comprar vehículo medio",
+        "buyHeavyVehicle": "Comprar vehículo pesado",
+        "buyAssaultVehicle": "Comprar vehículo de asalto",
+        "buyLightFighter": "Comprar caza ligero",
+        "buyMediumFighter": "Comprar caza medio",
+        "buyHeavyFighter": "Comprar caza pesado",
+        "healed": "Cura {n} casilla(s) de daño al piloto",
+        "improved": "{skill} sube a {n}",
+        "boughtSpa": "Compra una SPA de {cp} CP (añádela en la lista)",
+        "onlyOnce": "Solo se puede mejorar una habilidad entre partidas.",
+        "noSkill": "El personaje no tiene esa habilidad con la especialidad elegida.",
+        "notEnough": "No hay suficiente Battle XP."
+      },
+      "FameTitle": "Fama",
+      "FameHave": "Fama actual {current} (total en su carrera: {total}).",
+      "FameMode": "Qué hacer",
+      "FameAdd": "Sumar fama por una hazaña",
+      "FameConvert": "Canjear 10 de fama por 1 Battle XP",
+      "FameCheat": "Engañar a la muerte (25+, gasta toda la fama actual)",
+      "FameEvent": "Hazaña",
+      "FameTimes": "Veces",
+      "FameExtra": "Fama extra (valor de fama del 'Mech o la unidad)",
+      "FameHint": "David contra Goliat y matar al piloto suman al valor de fama del 'Mech o la unidad: ponlo en «Fama extra». Si el personaje muere, se pierde toda la fama.",
+      "FameAdded": "{n} de fama ({what})",
+      "FameConverted": "canjea fama por {xp} Battle XP",
+      "FameCheated": "engaña a la muerte gastando {n} de fama",
+      "FameLow": "No hay suficiente fama.",
+      "FameCurrent": "Fama actual",
+      "FameTotal": "Fama total",
+      "Fame": {
+        "lightMech": "Destruir un 'Mech ligero",
+        "mediumMech": "Destruir un 'Mech medio",
+        "heavyMech": "Destruir un 'Mech pesado",
+        "assaultMech": "Destruir un 'Mech de asalto",
+        "vehicle": "Destruir un vehículo de combate",
+        "fighter": "Destruir un caza aeroespacial",
+        "emplacement": "Destruir un emplazamiento o edificio de misión",
+        "davidGoliath": "David contra Goliat (+2 al valor del 'Mech)",
+        "bully": "Abusón (sin premio por destruirlo)",
+        "killPilot": "Matar al piloto en la cabina (+1 al valor de la unidad)",
+        "killEjected": "Matar a un piloto eyectado",
+        "limbBlown": "Arrancar una extremidad o la cabeza",
+        "stillStanding": "Seguir en pie: tres tiradas de Pilotaje en una fase",
+        "dfa": "Death from Above con éxito",
+        "improvised": "Ataque cuerpo a cuerpo con arma improvisada",
+        "leftField": "Abandonar el campo de batalla"
+      },
+      "Medals": "Medallas",
+      "MedalNotes": "Medallas obtenidas (notas)",
+      "Bronze": "Bronce",
+      "Silver": "Plata",
+      "Gold": "Oro",
+      "Count": {
+        "lightMech": "'Mechs ligeros destruidos",
+        "mediumMech": "'Mechs medios destruidos",
+        "heavyMech": "'Mechs pesados destruidos",
+        "assaultMech": "'Mechs de asalto destruidos",
+        "headHits": "Impactos en la cabeza",
+        "crits": "Críticos causados",
+        "snakeEyes": "Dobles unos",
+        "pilotDamage": "Daño al piloto recibido"
+      },
+      "Return": "Volver a Destiny",
+      "ReturnText": "La Battle XP que queda ({bxp}) se convierte en {xp} XP de Destiny. El daño al piloto se convierte en {pips} casillas de daño físico (sin pasar por la armadura). Las SPAs perdidas vuelven.",
+      "ReturnUnit": "{name} no se reparó: aplicar el doble del daño de Graceful Withdrawal (seis impactos de 1 punto)",
+      "ReturnXP": "+{xp} XP de Destiny",
+      "StartBattle": "Empezar batalla TW",
+      "StartBattleText": "Cada personaje empieza con tantos Plot Points TW como su Edge (máximo 5), recupera los usos de Lucky y la reserva TW del DJ vuelve a 0. ¿Seguimos?",
+      "StartBattleDone": "Batalla TW lista.",
+      "GMPool": "Plot Points del DJ (TW/AS)",
+      "GMPoolShort": "PP TW",
+      "GMPoolHave": "La reserva TW del DJ tiene {n}.",
+      "GMSpend": "Gastar Plot Point del DJ (TW)",
+      "GMSpent": "El DJ gasta un Plot Point",
+      "GMRules": "Solo contra las unidades de los jugadores, uno por situación, y nunca para anular el Plot Point de un jugador.",
+      "PlotSpent": "{name} gasta {n} Plot Point(s)",
+      "SelfOnly": "solo tu unidad",
+      "CostN": "cuesta {n}",
+      "OnePerSituation": "Solo un Plot Point por situación. La reserva TW del DJ gana uno por cada gasto.",
+      "PlotGroup": {
+        "defensive": "Defensivas",
+        "offensive": "Ofensivas",
+        "neutral": "Neutrales"
+      },
+      "Plot": {
+        "avoidAmmo": {
+          "name": "Evitar explosión de munición",
+          "text": "Ignora un crítico de explosión de munición; el atacante repite la tirada de crítico."
+        },
+        "avoidCrit": {
+          "name": "Evitar crítico",
+          "text": "Ignora un crítico antes de tirar la casilla. También baja una extremidad arrancada a dos críticos, o dos críticos a uno."
+        },
+        "avoidFall": {
+          "name": "Evitar caída o choque",
+          "text": "Una tirada de Pilotaje fallida cuenta como superada."
+        },
+        "avoidShutdown": {
+          "name": "Evitar apagado",
+          "text": "Una tirada de apagado fallida cuenta como superada."
+        },
+        "alterTerrain": {
+          "name": "Cambiar el terreno",
+          "text": "Cambia el terreno de un hexágono (o 4\" en AS). No afecta a edificios."
+        },
+        "takeHit": {
+          "name": "Recibir el golpe",
+          "text": "Si estás junto a una unidad aliada impactada, te quedas con todo o parte del daño (a criterio del DJ)."
+        },
+        "triggerAmmo": {
+          "name": "Provocar explosión de munición",
+          "text": "Tu crítico va a una casilla de munición sin tirar, o el enemigo falla su tirada de munición por calor."
+        },
+        "triggerCrit": {
+          "name": "Provocar crítico",
+          "text": "Si dañaste la estructura interna, causas un crítico sin tirar."
+        },
+        "triggerFall": {
+          "name": "Provocar caída o choque",
+          "text": "Una unidad enemiga falla automáticamente su tirada de Pilotaje."
+        },
+        "triggerShutdown": {
+          "name": "Provocar apagado",
+          "text": "Una unidad enemiga falla automáticamente su tirada de apagado por calor."
+        },
+        "glitch": {
+          "name": "Fallo de equipo",
+          "text": "Anula durante dos turnos las ventajas de un equipo de una unidad enemiga (Artemis, ordenador de tiro…)."
+        },
+        "blowLimb": {
+          "name": "Arrancar extremidad",
+          "text": "Convierte dos críticos (10–11) en una extremidad arrancada. No vale en el torso."
+        },
+        "boost": {
+          "name": "Mejorar tirada",
+          "text": "+1 a una de tus tiradas (no convierte un 11 natural en 12)."
+        },
+        "reroll": {
+          "name": "Repetir tirada",
+          "text": "Obliga a repetir una tirada, tuya o de un rival."
+        },
+        "pushLimit": {
+          "name": "Al límite",
+          "text": "+1 MP (o 2\" en AS) en tu próxima fase de movimiento."
+        },
+        "initiative": {
+          "name": "Tomar la iniciativa",
+          "text": "Si pierdes la iniciativa, la ganas este turno. No dos turnos seguidos."
+        }
+      },
+      "Config": "Configuración",
+      "Biped": "Bípedo",
+      "Quad": "Cuadrúpedo",
+      "Tripod": "Trípode",
+      "Walk": "Andar (MP)",
+      "Run": "Correr (MP)",
+      "Jump": "Saltar (MP)",
+      "HeatSinks": "Disipadores",
+      "Dissipation": "Disipación por turno",
+      "TargetingComputer": "Ordenador de tiro",
+      "Weapons": "Armas (TW)",
+      "NoWeapons": "Sin armas.",
+      "Loc": "Loc.",
+      "Rack": "Racimo",
+      "Shots": "Disparos",
+      "WeaponsHint": "Racimo: misiles por salva (deja 0 si no es un arma de racimo). Disparos: 2 para Ultra, hasta 6 para Rotary. Al disparar se suma el calor del arma.",
+      "Sections": "Armadura y estructura (TW)",
+      "CreateSections": "Crear secciones vacías",
+      "CreateSectionsConfirm": "Se borrarán las secciones actuales. ¿Seguimos?",
+      "NoSections": "Sin secciones: impórtala de un .mtf o créalas vacías."
+    },
+    "TWLoc": {
+      "hd": "Cabeza",
+      "ct": "Torso central",
+      "lt": "Torso izquierdo",
+      "rt": "Torso derecho",
+      "la": "Brazo izquierdo",
+      "ra": "Brazo derecho",
+      "ll": "Pierna izquierda",
+      "rl": "Pierna derecha",
+      "cl": "Pierna central",
+      "fll": "Pata delantera izquierda",
+      "frl": "Pata delantera derecha",
+      "rll": "Pata trasera izquierda",
+      "rrl": "Pata trasera derecha"
+    },
+    "SPA": {
+      "animalMimicry": {
+        "name": "Animal Mimicry",
+        "text": "Para cuadrúpedos o 'Mechs de aspecto animal: –1 a las tiradas de Pilotaje de cuadrúpedos, bosque y jungla cuestan 1 MP menos, y +1 a las pruebas de moral (–1 a Demoralizer)."
+      },
+      "antagonizer": {
+        "name": "Antagonizer",
+        "text": "En vez de disparar, tirada de Pilotaje +4 contra un enemigo a 10 hexágonos o menos con línea de visión: queda enfurecido tantos turnos como el margen y solo puede ir a por ti."
+      },
+      "bloodStalker": {
+        "name": "Blood Stalker",
+        "text": "Elige un enemigo por escenario: –1 para impactarle y +2 contra cualquier otro, hasta que se retire o caiga."
+      },
+      "clusterHitter": {
+        "name": "Cluster Hitter",
+        "text": "+1 en la tabla de racimos, o un disparo apuntado con un arma de racimo (como Marksman) que lleva todos los impactos a la localización elegida."
+      },
+      "combatIntuition": {
+        "name": "Combat Intuition",
+        "text": "En la fase final te concentras (1 de daño al piloto, sin tirada de consciencia): el turno siguiente actúas el último o te adelantas a una unidad concreta."
+      },
+      "crossCountry": {
+        "name": "Cross-Country",
+        "text": "Vehículos terrestres: el agua cuenta un nivel menos y puedes cruzar bosque, escombros o terreno abrupto prohibidos, pagando el doble de MP que un 'Mech."
+      },
+      "demoralizer": {
+        "name": "Demoralizer",
+        "text": "En vez de disparar, tirada de Pilotaje +4 contra un enemigo a 10 hexágonos o menos: el turno siguiente solo anda, no se te acerca y tiene +1 para impactarte."
+      },
+      "dodge": {
+        "name": "Dodge",
+        "text": "Contra ataques físicos: tirada de Pilotaje; si tu margen supera al del ataque, falla. El mismo margen vale para todos los ataques físicos del turno."
+      },
+      "eaglesEyes": {
+        "name": "Eagle's Eyes",
+        "text": "Como una sonda activa de 1 hexágono (o +1 a la que ya tengas); +2 al número contra minas y trampas, y –2 para limpiarlas."
+      },
+      "environmentalSpecialist": {
+        "name": "Environmental Specialist",
+        "text": "En el clima elegido, la mitad de los penalizadores de movimiento y Pilotaje (hacia abajo) y –1 a tus ataques si ese clima los afecta."
+      },
+      "fistFire": {
+        "name": "Fist Fire",
+        "text": "Tras un puñetazo o golpe con arma física que hace daño, disparas un arma de ese brazo con –1; si impacta, va a la misma localización."
+      },
+      "forwardObserver": {
+        "name": "Forward Observer",
+        "text": "Como observador de artillería: –1 al ataque de artillería, –2 extra al corregir el tiro, y observar no penaliza tus disparos."
+      },
+      "heavyLifter": {
+        "name": "Heavy Lifter",
+        "text": "Levanta, carga, arrastra y lanza un 50 % más de peso del normal (capacidad de carga, TW p. 261)."
+      },
+      "hopper": {
+        "name": "Hopper",
+        "text": "Al perder una pierna puedes seguir en pie con tirada de Pilotaje (+5); si caes, –2 a la tirada de daño por la caída. Con una pierna puedes saltar 2 MP como si corrieras."
+      },
+      "hotDog": {
+        "name": "Hot Dog",
+        "text": "–1 al número de las tiradas por sobrecalentamiento: apagado, explosión de munición, daño al piloto y movimiento aleatorio."
+      },
+      "humanTRO": {
+        "name": "Human TRO",
+        "text": "Reconoces al instante las variantes de un tipo de unidad elegido: +1 en la tabla de críticos (TW p. 124) contra ese tipo."
+      },
+      "ironWill": {
+        "name": "Iron Will",
+        "text": "+2 al número de quien te use Animal Mimicry, Antagonizer o Demoralizer; –2 para no huir o recuperar la moral."
+      },
+      "jumpingJack": {
+        "name": "Jumping Jack",
+        "text": "Tu penalizador por saltar al disparar es +1 en vez de +3."
+      },
+      "lucky": {
+        "name": "Lucky",
+        "text": "Por cada CP (1–4), repites un ataque o una tirada de Pilotaje fallidos por escenario. Vale el segundo resultado."
+      },
+      "maneuveringAce": {
+        "name": "Maneuvering Ace",
+        "text": "Bípedos y VTOL pueden hacer el desplazamiento lateral de los cuadrúpedos (TW p. 50), y estos pagan 1 MP menos; –1 a las tiradas para no derrapar o deslizarse."
+      },
+      "marksman": {
+        "name": "Marksman",
+        "text": "Quieto, sin ataques físicos y con una sola arma: disparo apuntado como con ordenador de tiro (TW p. 143). Con ordenador de tiro activo, –2."
+      },
+      "meleeMaster": {
+        "name": "Melee Master",
+        "text": "Un ataque físico extra (puñetazo, patada, garrote o hacha) en la fase física, incluso junto a una carga o un DFA."
+      },
+      "meleeSpecialist": {
+        "name": "Melee Specialist",
+        "text": "–1 para impactar con ataques físicos y +1 de daño si aciertas."
+      },
+      "multiTasker": {
+        "name": "Multi-Tasker",
+        "text": "Objetivos secundarios (TW pp. 109–110): +0 en el arco frontal y +1 en laterales o detrás."
+      },
+      "naturalGrace": {
+        "name": "Natural Grace",
+        "text": "–1 extra para evitar caídas y su daño, edificios o minas; un lado más de giro de torso; menos coste en terreno muy denso y otras maniobras."
+      },
+      "obliqueArtilleryman": {
+        "name": "Oblique Artilleryman",
+        "text": "+10 % de alcance a tu artillería y 2 hexágonos menos de desvío si fallas."
+      },
+      "obliqueAttacker": {
+        "name": "Oblique Attacker",
+        "text": "–1 al fuego indirecto (TW p. 111) y puedes hacerlo sin observador."
+      },
+      "rangeMaster": {
+        "name": "Range Master",
+        "text": "Elige un alcance que no sea corto: sus modificadores se intercambian con los del alcance corto."
+      },
+      "sandblaster": {
+        "name": "Sandblaster",
+        "text": "Con el arma de racimo elegida: +4 en la tabla de racimos a corto alcance, +3 a medio y +2 a largo o extremo."
+      },
+      "sharpshooter": {
+        "name": "Sharpshooter",
+        "text": "Como Marksman, y cada disparo apuntado que impacta tira un crítico extra (TW pp. 123–124) aunque quede armadura."
+      },
+      "slugger": {
+        "name": "Slugger",
+        "text": "Manejas garrotes improvisados (TW pp. 145–146) con una mano y puedes disparar las armas del torso y del otro brazo."
+      },
+      "sniper": {
+        "name": "Sniper",
+        "text": "Los modificadores de alcance se reducen a la mitad: medio +1, largo +2, extremo +3."
+      },
+      "speedDemon": {
+        "name": "Speed Demon",
+        "text": "Si no atacas en el turno: +1 MP corriendo y +2 MP al esprintar."
+      },
+      "standAside": {
+        "name": "Stand-Aside",
+        "text": "Para atravesar un hexágono enemigo: Pilotaje +2 (+1 por clase de peso que te supere, –2 por clase que le saques). Si sale, pagas 1 MP más; si no, pierdes la mitad del MP que queda."
+      },
+      "streetFighter": {
+        "name": "Street Fighter",
+        "text": "Puedes hacer tus ataques físicos en la fase de disparo, con las restricciones normales. No repites en la fase física."
+      },
+      "swordsman": {
+        "name": "Swordsman",
+        "text": "Con armas cuerpo a cuerpo: disparo apuntado como si tuvieras ordenador de tiro (TW p. 143), o golpe perforante +2 que tira un crítico extra (–1 si queda armadura)."
+      },
+      "tacticalGenius": {
+        "name": "Tactical Genius",
+        "text": "Si eres el comandante de la fuerza, puedes repetir la tirada de iniciativa; vale la segunda."
+      },
+      "dragRacer": {
+        "name": "Terrain Master: Drag Racer",
+        "text": "Vehículos de ruedas u orugas en asfalto o hielo: +1 MP de crucero, +2 de flanco, +3 de esprint; –2 a las tiradas de conducción y desplazamiento lateral hacia delante (TW p. 50)."
+      },
+      "forestRanger": {
+        "name": "Terrain Master: Forest Ranger",
+        "text": "Bosque y jungla cuestan 1 MP menos y –1 a Pilotaje en jungla; andando, +1 para impactarte dentro del bosque."
+      },
+      "frogman": {
+        "name": "Terrain Master: Frogman",
+        "text": "En agua de profundidad 2 o más, 1 MP menos y –1 a Pilotaje sumergido; +2 a las tiradas de profundidad de aplastamiento."
+      },
+      "mountaineer": {
+        "name": "Terrain Master: Mountaineer",
+        "text": "Grava, terreno abrupto, escombros y cambios de nivel cuestan 1 MP menos, y –1 a Pilotaje en ellos."
+      },
+      "nightwalker": {
+        "name": "Terrain Master: Nightwalker",
+        "text": "Ignoras los costes de movimiento por oscuridad al andar (y reduces en 1 los demás). No afecta a Gunnery."
+      },
+      "swampBeast": {
+        "name": "Terrain Master: Swamp Beast",
+        "text": "Barro y pantano cuestan 1 MP menos y –1 a Pilotaje (también para no atascarte); corriendo, puedes levantar barro para tener +1 contra ti."
+      },
+      "weaponSpecialist": {
+        "name": "Weapon Specialist",
+        "text": "–2 para impactar con el arma elegida (p. ej. Medium Laser)."
+      },
+      "zweihander": {
+        "name": "Zweihander",
+        "text": "Ataques a dos manos: +1 de daño por cada 10 toneladas, pero tiras crítico en tu brazo; si fallas, Pilotaje para no caer. Destruye los garrotes improvisados."
+      },
+      "dustOff": {
+        "name": "Dust-Off",
+        "text": "Aeronaves de despegue vertical pueden aterrizar, despegar o flotar en bosque o jungla con Pilotaje (+1 a +3 según densidad)."
+      },
+      "goldenGoose": {
+        "name": "Golden Goose",
+        "text": "–1 extra en ataques Strike y –2 al bombardear; si la bomba falla, se desvía 2 hexágonos menos."
+      },
+      "groundHugger": {
+        "name": "Ground-Hugger",
+        "text": "–1 en Strafe y Strike; dos pasadas de Strafe de 1–3 hexágonos o dos Strike en un turno."
+      },
+      "rideTheWash": {
+        "name": "Ride the Wash",
+        "text": "A baja altitud y a toda velocidad: maniobras más baratas y tu turbulencia obliga a otras aeronaves a una tirada +3 para no perder el control."
+      },
+      "shakyStick": {
+        "name": "Shaky Stick",
+        "text": "+1 para impactarte desde tierra durante tus ataques aire-tierra."
+      },
+      "windWalker": {
+        "name": "Wind Walker",
+        "text": "–1 a las tiradas para cruzar la interfaz espacio-atmósfera y para aterrizar (incluso de emergencia)."
+      },
+      "lightHorseman": {
+        "name": "Light Horseman",
+        "text": "Infantería montada: +1 MP y 1 MP menos en bosque y terreno abrupto."
+      },
+      "footCavalry": {
+        "name": "Foot Cavalry",
+        "text": "Infantería a pie: +1 MP, 1 MP menos en terreno difícil y edificios, y puede mover y disparar en el mismo turno."
+      },
+      "heavyHorse": {
+        "name": "Heavy Horse",
+        "text": "Infantería montada: +50 % de daño pero –1 MP."
+      },
+      "urbanGuerrilla": {
+        "name": "Urban Guerrilla",
+        "text": "–1 para impactar a tu infantería en zona urbana y sin doble daño al descubierto; una vez por escenario aparece un pelotón de apoyo local."
+      }
     }
   }
 }

@@ -6,6 +6,9 @@ import {
   rollSkillTest, attributeTestDialog, untrainedTestDialog, personalAttack, rollAttributeTest
 } from "../rolls.mjs";
 import { plotPointDialog } from "../plot-points.mjs";
+import * as TW from "../tabletop.mjs";
+import { SPAS } from "../rules/spas.mjs";
+import { CONSCIOUSNESS, medalTier } from "../rules/tabletop.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -35,7 +38,23 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       addCue: CharacterSheet.#onAddCue,
       deleteCue: CharacterSheet.#onDeleteCue,
       openHardware: CharacterSheet.#onOpenHardware,
-      clearStatus: CharacterSheet.#onClearStatus
+      clearStatus: CharacterSheet.#onClearStatus,
+      twPlot: CharacterSheet.#onTwPlot,
+      twAttack: CharacterSheet.#onTwAttack,
+      twPsr: CharacterSheet.#onTwPsr,
+      twCon: CharacterSheet.#onTwCon,
+      twCrit: CharacterSheet.#onTwCrit,
+      twHeat: CharacterSheet.#onTwHeat,
+      twHitPip: CharacterSheet.#onTwHitPip,
+      twAddHit: CharacterSheet.#onTwAddHit,
+      twStunned: CharacterSheet.#onTwStunned,
+      twAddSpa: CharacterSheet.#onTwAddSpa,
+      twToggleLost: CharacterSheet.#onTwToggleLost,
+      twSecondary: CharacterSheet.#onTwSecondary,
+      twEarnXP: CharacterSheet.#onTwEarnXP,
+      twPostBattle: CharacterSheet.#onTwPostBattle,
+      twFame: CharacterSheet.#onTwFame,
+      twReturn: CharacterSheet.#onTwReturn
     }
   };
 
@@ -112,7 +131,30 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       key, label: i18n(`MWD.AttrShort.${key}`), name: i18n(MWD.attributes[key]), value: system.attributes[key]
     }));
 
-    const tabs = this.isNpc ? ["main", "notes"] : ["main", "story", "notes"];
+    const tabs = this.isNpc ? ["main", "notes"] : ["main", "story", "tabletop", "notes"];
+    const tw = system.tw;
+    const hits = system.tabletop.pilotHits;
+    const spas = items.filter((i) => i.type === "spa").map((i) => {
+      const def = SPAS[i.system.key];
+      return {
+        id: i.id,
+        name: i.name,
+        cp: i.system.cp,
+        choice: i.system.choice,
+        lost: i.system.lost,
+        refs: def?.refs ?? "",
+        summary: def ? game.i18n.localize(`MWD.SPA.${i.system.key}.text`) : "",
+        lucky: i.system.key === "lucky",
+        uses: `${i.system.uses.value}/${i.system.uses.max}`
+      };
+    });
+    const tiers = { bronze: "MWD.TW.Bronze", silver: "MWD.TW.Silver", gold: "MWD.TW.Gold" };
+    const medalCounts = Object.entries(system.tabletop.counts).map(([key, value]) => {
+      const tier = medalTier(key, value);
+      return { key, value, label: i18n(`MWD.TW.Count.${key}`), tier, tierLabel: tier ? i18n(tiers[tier]) : "" };
+    });
+    const fameTier = medalTier("fame", system.tabletop.fame.total);
+    if (fameTier) medalCounts.unshift({ key: "fame", value: system.tabletop.fame.total, label: i18n("MWD.TW.FameTotal"), tier: fameTier, tierLabel: i18n(tiers[fameTier]), readonly: true });
     return Object.assign(context, {
       actor,
       system,
@@ -134,6 +176,16 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       experienceOptions: Object.fromEntries(Object.entries(MWD.experienceLevels).map(([k, v]) => [k, i18n(v)])),
       cues: system.details.cues.map((text, index) => ({ text, index })),
       hardware: actor.pilotedHardware.map((h) => ({ id: h.id, name: h.name, img: h.img })),
+      tw,
+      spas,
+      overBudget: tw.cpSpent > tw.cpLimit || tw.spaCount > tw.spaMax,
+      conflicts: tw.conflicts.map(([a, b]) => game.i18n.format("MWD.TW.SpaConflict", { a: TW.spaName(a), b: TW.spaName(b) })),
+      conTargetLabel: tw.conTarget === Infinity ? "—" : `${tw.conTarget}+`,
+      pilotHits: Array.from({ length: 6 }, (_, index) => ({ index, filled: index < hits, con: index < 5 ? `CON ${CONSCIOUSNESS[index]}+` : i18n("MWD.TW.Dead") })),
+      secondarySkills: skills.filter((s) => !["gunnery", "piloting"].includes(actor.items.get(s.id)?.system.key)),
+      specialtyOptions: Object.fromEntries(Object.entries(MWD.specialties).map(([k, v]) => [k, i18n(v)])),
+      medalCounts: medalCounts.filter((m) => !m.readonly),
+      fameTier: fameTier ? i18n(tiers[fameTier]) : "",
       enriched: {
         history: await enrich(system.details.history),
         personality: await enrich(system.details.personality),
@@ -225,7 +277,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onChangeValue(event, target) {
     const path = target.dataset.path;
     const delta = Number(target.dataset.delta) || 0;
-    const value = Math.max(0, (foundry.utils.getProperty(this.document, path) ?? 0) + delta);
+    const max = target.dataset.max !== undefined ? Number(target.dataset.max) : Infinity;
+    const value = Math.min(max, Math.max(0, (foundry.utils.getProperty(this.document, path) ?? 0) + delta));
     await this.document.update({ [path]: value });
   }
 
@@ -246,6 +299,38 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #onClearStatus(event, target) {
     await this.document.update({ [`system.status.${target.dataset.status}`]: false });
+  }
+
+  /* Tabletop Integration ------------------------ */
+
+  static #onTwPlot() { return TW.twPlotDialog(this.document); }
+  static #onTwAttack() { return TW.twAttack(this.document); }
+  static #onTwPsr() { return TW.twPilotingRoll(this.document); }
+  static #onTwCon() { return TW.twConsciousnessRoll(this.document); }
+  static #onTwCrit() { return TW.twCritRoll(this.document); }
+  static #onTwHeat() { return TW.twHeatRoll(this.document); }
+  static #onTwAddHit() { return TW.addPilotHit(this.document); }
+  static #onTwStunned() { return TW.addPilotHit(this.document, { stunned: true }); }
+  static #onTwAddSpa() { return TW.addSpaDialog(this.document); }
+  static #onTwEarnXP() { return TW.earnBattleXP(this.document); }
+  static #onTwPostBattle() { return TW.postBattleDialog(this.document); }
+  static #onTwFame() { return TW.fameDialog(this.document); }
+  static #onTwReturn() { return TW.returnToDestiny(this.document); }
+
+  /** Clicking a pilot damage box sets the count without the SPA and CON follow-ups. */
+  static async #onTwHitPip(event, target) {
+    const value = clickPip(this.document.system.tabletop.pilotHits, Number(target.dataset.index));
+    await this.document.update({ "system.tabletop.pilotHits": value });
+  }
+
+  static async #onTwToggleLost(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    if (item) await item.update({ "system.lost": !item.system.lost });
+  }
+
+  static async #onTwSecondary(event, target) {
+    const item = this.document.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    if (item) return TW.twSecondaryTest(this.document, item);
   }
 
   /** Cues are edited one input per line; rebuild the array. */

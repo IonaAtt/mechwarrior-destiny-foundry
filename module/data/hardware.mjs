@@ -87,7 +87,43 @@ export class HardwareData extends foundry.abstract.TypeDataModel {
         piloting: int(4, { max: 20 }),
         rfl: int(2, { max: 12 })
       }),
-      notes: new fields.HTMLField({ required: true, blank: true, initial: "" })
+      notes: new fields.HTMLField({ required: true, blank: true, initial: "" }),
+      // Total Warfare record, for Tabletop Integration (filled in by the .mtf importer).
+      tw: new fields.SchemaField({
+        config: new fields.StringField({ required: true, initial: "biped", choices: ["biped", "quad", "tripod", "lam", "quadvee"] }),
+        walk: int(0, { max: 30 }),
+        run: int(0, { max: 45 }),
+        jump: int(0, { max: 30 }),
+        heatSinks: int(10, { max: 99 }),
+        dissipation: int(10, { max: 200 }),
+        heat: int(0, { max: 99 }),
+        targetingComputer: new fields.BooleanField({ initial: false }),
+        sections: new fields.ArrayField(new fields.SchemaField({
+          key: new fields.StringField({ required: true }),
+          armor: int(0, { max: 999 }),
+          armorMax: int(0, { max: 999 }),
+          rear: new fields.NumberField({ required: false, nullable: true, integer: true, min: 0, initial: null }),
+          rearMax: new fields.NumberField({ required: false, nullable: true, integer: true, min: 0, initial: null }),
+          structure: int(0, { max: 999 }),
+          structureMax: int(0, { max: 999 })
+        })),
+        weapons: new fields.ArrayField(new fields.SchemaField({
+          name: text(),
+          location: text(),
+          rear: new fields.BooleanField({ initial: false }),
+          type: text("E"),
+          damage: int(0, { max: 999 }),
+          heat: int(0, { max: 99 }),
+          minRange: int(0, { max: 30 }),
+          // Cluster weapons: missiles per salvo (0: not a cluster weapon).
+          rack: int(0, { max: 40 }),
+          // Shots per turn (Ultra 2, Rotary up to 6).
+          shots: int(1, { min: 1, max: 6 }),
+          short: int(0, { max: 99 }),
+          medium: int(0, { max: 99 }),
+          long: int(0, { max: 99 })
+        }))
+      })
     };
   }
 

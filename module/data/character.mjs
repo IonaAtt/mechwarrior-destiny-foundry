@@ -1,5 +1,7 @@
 import { MWD } from "../config.mjs";
 import { trackState, meleeDamageBonus } from "../rules/condition.mjs";
+import { twGunnery, twPiloting, asSkill, SPA_LIMITS, consciousnessTarget } from "../rules/tabletop.mjs";
+import { cpSpent, spaConflicts } from "../rules/spas.mjs";
 
 const fields = foundry.data.fields;
 
@@ -73,6 +75,31 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
           realLife: text()
         }),
         notes: html()
+      }),
+      // Tabletop Integration: the character in a Total Warfare / Alpha Strike game.
+      tabletop: new fields.SchemaField({
+        // Gunnery/Piloting specialty used to work out the TW skills.
+        specialty: new fields.StringField({ required: true, initial: "battlemech", choices: Object.keys(MWD.specialties) }),
+        plotPoints: int(0, { max: 5 }),
+        pilotHits: int(0, { max: 6 }),
+        crewStunned: int(0, { max: 6 }),
+        battleXP: int(0, { max: 9999 }),
+        fame: new fields.SchemaField({ total: int(0, { max: 99999 }), current: int(0, { max: 99999 }) }),
+        // Lifetime counts for Medals.
+        counts: new fields.SchemaField({
+          lightMech: int(0, { max: 9999 }),
+          mediumMech: int(0, { max: 9999 }),
+          heavyMech: int(0, { max: 9999 }),
+          assaultMech: int(0, { max: 9999 }),
+          headHits: int(0, { max: 9999 }),
+          crits: int(0, { max: 9999 }),
+          snakeEyes: int(0, { max: 9999 }),
+          pilotDamage: int(0, { max: 9999 })
+        }),
+        // Gunnery/Piloting already improved with Battle XP since the last game.
+        improved: new fields.BooleanField({ initial: false }),
+        medals: text(),
+        notes: html()
       })
     };
   }
@@ -93,6 +120,40 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     this.stamina = { value: this.fatigue.capacity - this.fatigue.damage, max: this.fatigue.capacity };
     this.incapacitated = this.physical.staggered || this.fatigue.staggered || this.status.knockedOut
       || this.status.unconscious || this.status.dead;
+    this.tw = this.#tabletopStats();
+  }
+
+  /** TW/AS skills and SPA budget (Importing a MechWarrior: Destiny Character, p. 175). */
+  #tabletopStats() {
+    const rfl = this.attributes.rfl;
+    const spec = this.tabletop.specialty;
+    const gun = this.findSkill?.("gunnery", spec);
+    const pil = this.findSkill?.("piloting", spec);
+    const gunneryTotal = (gun?.system.rating ?? 0) + rfl;
+    const pilotingTotal = (pil?.system.rating ?? 0) + rfl;
+    const spas = this.parent?.items?.filter((i) => i.type === "spa") ?? [];
+    const limits = SPA_LIMITS[this.details.experience] ?? SPA_LIMITS.regular;
+    const hits = this.tabletop.pilotHits;
+    return {
+      gunneryTotal,
+      pilotingTotal,
+      gunnery: twGunnery(gunneryTotal),
+      piloting: twPiloting(pilotingTotal),
+      as: asSkill(gunneryTotal),
+      cpSpent: cpSpent(spas.map((i) => i.system)),
+      cpLimit: limits.cp,
+      spaCount: spas.length,
+      spaMax: limits.max,
+      conflicts: spaConflicts(spas.map((i) => i.system.key)),
+      activeSpas: spas.filter((i) => !i.system.lost),
+      conTarget: consciousnessTarget(hits),
+      dead: hits >= 6
+    };
+  }
+
+  /** Active (not lost) SPA Item with this catalog key, if any. */
+  spa(key) {
+    return this.tw?.activeSpas.find((i) => i.system.key === key) ?? null;
   }
 
   /** Equipped personal armor (an Item of type "armor"). */

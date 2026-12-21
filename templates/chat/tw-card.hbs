@@ -1,0 +1,23 @@
+<div class="mwd-card mwd-card-tw mwd-card-{{card.kind}}">
+  <header class="mwd-card-head">
+    <h3>{{card.title}}</h3>
+    {{#if card.subtitle}}<div class="mwd-card-sub">{{card.subtitle}}</div>{{/if}}
+  </header>
+  <div class="mwd-tw-roll">
+    <div class="mwd-dice-row">{{#each card.dice}}<span class="mwd-die">{{this}}</span>{{/each}}{{#if card.boost}}<span class="mwd-bonus">+{{card.boost}}</span>{{/if}}</div>
+    <div class="mwd-total">{{result.total}}</div>
+    {{#if card.target includeZero=true}}<div class="mwd-tw-target">{{localize "MWD.TW.TargetNumber"}} <b>{{targetLabel}}</b></div>{{/if}}
+  </div>
+  {{#if parts.length}}<ul class="mwd-parts">{{#each parts}}<li>{{label}} <b>{{value}}</b></li>{{/each}}</ul>{{/if}}
+  {{#if resultLabel}}<div class="mwd-result {{#if result.success}}success{{else}}failure{{/if}}">{{resultLabel}}</div>{{/if}}
+  {{#if details.length}}<ul class="mwd-damage-lines">{{#each details}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if card.heatNote}}<div class="mwd-hint">{{card.heatNote}}</div>{{/if}}
+  {{#if card.log.length}}<ul class="mwd-hint">{{#each card.log}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if showPlot}}
+  <div class="mwd-edge">
+    <button type="button" data-mwd-tw="reroll"><i class="fa-solid fa-rotate"></i> {{localize "MWD.TW.PlotReroll"}}</button>
+    {{#if canBoost}}<button type="button" data-mwd-tw="boost"><i class="fa-solid fa-plus"></i> {{localize "MWD.TW.PlotBoost"}}</button>{{/if}}
+  </div>
+  {{/if}}
+  {{#if lucky}}<div class="mwd-edge"><button type="button" data-mwd-tw="lucky"><i class="fa-solid fa-clover"></i> {{localize "MWD.TW.LuckyReroll"}}</button></div>{{/if}}
+</div>

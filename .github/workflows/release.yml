@@ -51,7 +51,7 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         run: |
           mkdir -p build/mechwarrior-destiny-unofficial
-          cp -r system.json module templates styles lang LICENSE README.md build/mechwarrior-destiny-unofficial/
+          cp -r system.json module templates styles lang data LICENSE README.md build/mechwarrior-destiny-unofficial/
           cd build && zip -r ../mechwarrior-destiny-unofficial.zip mechwarrior-destiny-unofficial
 
       - name: Publish the release

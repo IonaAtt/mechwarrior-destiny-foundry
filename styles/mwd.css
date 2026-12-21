@@ -169,3 +169,28 @@
 .mwd-directory { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; padding: 0.3rem; font-size: 0.85rem; }
 .mwd-directory button { width: auto; flex: 0 0 auto; padding: 0 0.4rem; line-height: 1.6rem; }
 .mwd-directory button[data-mwd="session"] { flex: 1; }
+
+/* Total Warfare (Tabletop Integration) */
+.mwd-tw-skills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.3rem 0; }
+.mwd-tw-skill { flex: 1 1 6rem; text-align: center; border: 1px solid var(--mwd-line, #8886); border-radius: 4px; padding: 0.25rem; }
+.mwd-tw-skill > span, .mwd-tw-skill > b { display: block; }
+.mwd-tw-skill > b { font-size: 1.6rem; line-height: 1.2; }
+.mwd-tw-skill .mwd-dim { font-size: 0.75rem; }
+.mwd-tw-skill select { width: 100%; }
+.mwd-buttons { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.3rem 0; }
+.mwd-buttons button { flex: 0 0 auto; width: auto; line-height: 1.5; padding: 0 0.5rem; }
+.mwd-tw-hits { display: flex; align-items: center; gap: 0.2rem; }
+.mwd-lost { opacity: 0.5; text-decoration: line-through; }
+.mwd-warn { color: var(--mwd-amber, #d98e04); font-weight: bold; }
+.mwd-medal { display: inline-block; padding: 0 0.4rem; border-radius: 0.6rem; font-size: 0.75rem; border: 1px solid currentColor; }
+.mwd-medal.bronze { color: #a0612a; }
+.mwd-medal.silver { color: #8a8f98; }
+.mwd-medal.gold { color: #c9a227; }
+.mwd-tw-table input[type="number"] { width: 3rem; text-align: center; }
+.mwd-tw-table input[type="text"] { min-width: 6rem; }
+.mwd-tw-table td, .mwd-tw-table th { padding: 0.1rem 0.2rem; }
+.mwd-card-tw .mwd-tw-roll { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; margin: 0.2rem 0; }
+.mwd-card-tw .mwd-tw-target { opacity: 0.8; font-size: 0.85rem; }
+.mwd-card-tw ul { margin: 0.2rem 0; padding-left: 1rem; }
+.mwd-spa-summary { border-left: 3px solid var(--mwd-accent, #c8102e); padding: 0.2rem 0.5rem; margin: 0.4rem 0; font-size: 0.85rem; }
+.mwd-import-mtf, .mwd-directory-tw { width: 100%; margin: 0.2rem 0; }
