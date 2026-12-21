@@ -1,4 +1,5 @@
 import { MWD, SYSTEM_ID } from "../config.mjs";
+import { SPAS } from "../rules/spas.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -50,6 +51,14 @@ export class MWDItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       rangeOptions: rangeOptions(),
       hasRanges: item.type === "weapon" || item.type === "weaponGroup",
       locations: locationKeys.map((k) => ({ key: k, label: i18n(MWD.locations[k] ?? k), checked: system.locations?.includes(k) })),
+      spaOptions: {
+        custom: i18n("MWD.TW.SpaCustom"),
+        ...Object.fromEntries(Object.keys(SPAS).map((k) => [k, i18n(`MWD.SPA.${k}.name`)]))
+      },
+      isLucky: item.type === "spa" && system.key === "lucky",
+      spaSummary: item.type === "spa" && SPAS[system.key] ? i18n(`MWD.SPA.${system.key}.text`) : "",
+      spaUnits: item.type === "spa" && SPAS[system.key] ? i18n(`MWD.TW.Units.${SPAS[system.key].units}`) : "",
+      spaRefs: item.type === "spa" ? (SPAS[system.key]?.refs ?? "") : "",
       enrichedDescription: system.description !== undefined
         ? await TextEditor.enrichHTML(system.description, { relativeTo: item, secrets: item.isOwner }) : null
     });

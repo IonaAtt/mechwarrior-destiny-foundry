@@ -24,6 +24,7 @@
   <nav class="sheet-tabs tabs" data-group="primary">
     <a class="item {{tabs.combat}}" data-action="tab" data-group="primary" data-tab="combat">{{localize "MWD.Tab.Combat"}}</a>
     <a class="item {{tabs.setup}}" data-action="tab" data-group="primary" data-tab="setup">{{localize "MWD.Tab.Setup"}}</a>
+    {{#if isMech}}<a class="item {{tabs.tabletop}}" data-action="tab" data-group="primary" data-tab="tabletop">{{localize "MWD.Tab.Tabletop"}}</a>{{/if}}
     <a class="item {{tabs.notes}}" data-action="tab" data-group="primary" data-tab="notes">{{localize "MWD.Tab.Notes"}}</a>
   </nav>
 
@@ -148,6 +149,72 @@
     </div>
   </section>
 
+  {{#if isMech}}
+  <section class="tab {{tabs.tabletop}}" data-group="primary" data-tab="tabletop">
+    <p class="mwd-hint">{{localize "MWD.TW.HwHint"}}</p>
+    <div class="mwd-form-grid">
+      <label>{{localize "MWD.TW.Config"}}<select name="system.tw.config">{{selectOptions twConfigOptions selected=system.tw.config}}</select></label>
+      <label>{{localize "MWD.TW.Walk"}}<input type="number" name="system.tw.walk" value="{{system.tw.walk}}" min="0"></label>
+      <label>{{localize "MWD.TW.Run"}}<input type="number" name="system.tw.run" value="{{system.tw.run}}" min="0"></label>
+      <label>{{localize "MWD.TW.Jump"}}<input type="number" name="system.tw.jump" value="{{system.tw.jump}}" min="0"></label>
+      <label>{{localize "MWD.TW.HeatSinks"}}<input type="number" name="system.tw.heatSinks" value="{{system.tw.heatSinks}}" min="0"></label>
+      <label>{{localize "MWD.TW.Dissipation"}}<input type="number" name="system.tw.dissipation" value="{{system.tw.dissipation}}" min="0"></label>
+      <label>{{localize "MWD.TW.Heat"}}<input type="number" name="system.tw.heat" value="{{system.tw.heat}}" min="0"></label>
+      <label>{{localize "MWD.TW.TargetingComputer"}}<input type="checkbox" name="system.tw.targetingComputer" {{checked system.tw.targetingComputer}}></label>
+    </div>
+    <div class="mwd-buttons">
+      <button type="button" data-action="twPsr"><i class="fa-solid fa-person-falling"></i> {{localize "MWD.TW.PSRTitle"}}</button>
+      <button type="button" data-action="twHeat"><i class="fa-solid fa-temperature-high"></i> {{localize "MWD.TW.HeatTitle"}}</button>
+      <button type="button" data-action="twCrit"><i class="fa-solid fa-burst"></i> {{localize "MWD.TW.CritTitle"}}</button>
+      <button type="button" data-action="twCool"><i class="fa-solid fa-snowflake"></i> {{localize "MWD.TW.EndTurnHeat"}}</button>
+      {{#if pilot}}<span class="mwd-dim">{{localize "MWD.TW.Gunnery"}} {{pilotTW.gunnery}} · {{localize "MWD.TW.Piloting"}} {{pilotTW.piloting}}</span>{{/if}}
+    </div>
+
+    <h3 class="mwd-section">{{localize "MWD.TW.Weapons"}}
+      <span class="mwd-controls"><a data-action="twAddWeapon" title="{{localize 'MWD.Sheet.Add'}}"><i class="fa-solid fa-plus"></i></a></span>
+    </h3>
+    <table class="mwd-table mwd-tw-table">
+      <thead><tr><th></th><th>{{localize "MWD.TW.Loc"}}</th><th>{{localize "MWD.TW.Dmg"}}</th><th>{{localize "MWD.TW.Heat"}}</th><th>{{localize "MWD.TW.Min"}}</th><th>S</th><th>M</th><th>L</th><th>{{localize "MWD.TW.Rack"}}</th><th>{{localize "MWD.TW.Shots"}}</th><th></th></tr></thead>
+      <tbody>
+      {{#each twWeapons}}
+      <tr data-index="{{index}}">
+        <td><a data-action="twFire" data-index="{{index}}" title="{{localize 'MWD.TW.Attack'}}"><i class="fa-solid fa-crosshairs"></i></a> <input type="text" name="system.tw.weapons.{{index}}.name" value="{{name}}"></td>
+        <td><input type="text" name="system.tw.weapons.{{index}}.location" value="{{location}}" size="3"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.damage" value="{{damage}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.heat" value="{{heat}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.minRange" value="{{minRange}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.short" value="{{short}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.medium" value="{{medium}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.long" value="{{long}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.rack" value="{{rack}}" min="0"></td>
+        <td><input type="number" name="system.tw.weapons.{{index}}.shots" value="{{shots}}" min="1" max="6"></td>
+        <td class="mwd-row-controls"><a data-action="twDeleteWeapon" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+      </tr>
+      {{else}}<tr><td colspan="11" class="mwd-empty">{{localize "MWD.TW.NoWeapons"}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+    <p class="mwd-hint">{{localize "MWD.TW.WeaponsHint"}}</p>
+
+    <h3 class="mwd-section">{{localize "MWD.TW.Sections"}}
+      <span class="mwd-controls"><a data-action="twAddSections" title="{{localize 'MWD.TW.CreateSections'}}"><i class="fa-solid fa-table-cells"></i></a>
+      <a data-action="twRepair" title="{{localize 'MWD.Hw.Repair'}}"><i class="fa-solid fa-screwdriver-wrench"></i></a></span>
+    </h3>
+    <table class="mwd-table mwd-tw-table">
+      <thead><tr><th></th><th>{{localize "MWD.Hw.Armor"}}</th><th>{{localize "MWD.TW.Rear"}}</th><th>{{localize "MWD.Hw.Structure"}}</th></tr></thead>
+      <tbody>
+      {{#each twSections}}
+      <tr class="{{#if destroyed}}mwd-lost{{/if}}">
+        <td>{{label}}</td>
+        <td><input type="number" name="system.tw.sections.{{index}}.armor" value="{{armor}}" min="0"> / {{armorMax}}</td>
+        <td>{{#if hasRear}}<input type="number" name="system.tw.sections.{{index}}.rear" value="{{rear}}" min="0"> / {{rearMax}}{{/if}}</td>
+        <td><input type="number" name="system.tw.sections.{{index}}.structure" value="{{structure}}" min="0"> / {{structureMax}}</td>
+      </tr>
+      {{else}}<tr><td colspan="4" class="mwd-empty">{{localize "MWD.TW.NoSections"}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  {{/if}}
   <section class="tab {{tabs.notes}}" data-group="primary" data-tab="notes">
     {{formInput fields.notes enriched=enrichedNotes value=system.notes name="system.notes" toggled=true}}
   </section>

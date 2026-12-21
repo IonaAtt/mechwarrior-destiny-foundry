@@ -40,6 +40,14 @@
       <label>{{localize "MWD.Sheet.Quantity"}}<input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></label>
     {{/if}}
 
+    {{#if isType.spa}}
+      <label>{{localize "MWD.TW.Spa"}}<select name="system.key">{{selectOptions spaOptions selected=system.key}}</select></label>
+      <label>CP<input type="number" name="system.cp" value="{{system.cp}}" min="0"></label>
+      <label>{{localize "MWD.TW.SpaChoice"}}<input type="text" name="system.choice" value="{{system.choice}}"></label>
+      <label>{{localize "MWD.TW.LostToggle"}}<input type="checkbox" name="system.lost" {{checked system.lost}}></label>
+      {{#if isLucky}}<label>{{localize "MWD.TW.LuckyLeft"}}<input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0"></label>{{/if}}
+    {{/if}}
+
     {{#if isType.weaponGroup}}
       <label>{{localize "MWD.Hw.Primary"}}<input type="checkbox" name="system.primary" {{checked system.primary}}></label>
       <label>{{localize "MWD.Hw.BaseDamage"}}<input type="number" name="system.damage" value="{{system.damage}}" min="0"></label>
@@ -72,6 +80,13 @@
 
   {{#if isType.weapon}}
   <label class="mwd-wide">{{localize "MWD.Sheet.Effects"}}<input type="text" name="system.effects" value="{{system.effects}}"></label>
+  {{/if}}
+
+  {{#if spaSummary}}
+  <div class="mwd-spa-summary">
+    <p>{{spaSummary}}</p>
+    <p class="mwd-dim">{{spaUnits}}{{#if spaRefs}} · {{localize "MWD.TW.Refs"}}: {{spaRefs}}{{/if}} · {{localize "MWD.TW.SpaBook"}}</p>
+  </div>
   {{/if}}
 
   {{#unless isType.weaponGroup}}

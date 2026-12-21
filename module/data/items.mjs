@@ -1,4 +1,5 @@
 import { MWD } from "../config.mjs";
+import { SPAS } from "../rules/spas.mjs";
 
 const fields = foundry.data.fields;
 
@@ -113,5 +114,26 @@ export class WeaponGroupData extends foundry.abstract.TypeDataModel {
 
   get heatLabel() {
     return this.heat ? "H".repeat(this.heat) : "—";
+  }
+}
+
+/** Special Pilot Ability, for Tabletop Integration (TW/AS games). */
+export class SpaData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      key: new fields.StringField({ required: true, initial: "custom", choices: ["custom", ...Object.keys(SPAS)] }),
+      cp: int(1, { max: 10 }),
+      // Weapon, range band, environment or unit type the ability was bought for.
+      choice: new fields.StringField({ required: true, blank: true, initial: "" }),
+      // Lost to pilot damage until healed between games.
+      lost: new fields.BooleanField({ initial: false }),
+      // Lucky: rerolls left this scenario.
+      uses: new fields.SchemaField({ value: int(0, { max: 10 }), max: int(0, { max: 10 }) }),
+      description: html()
+    };
+  }
+
+  get catalog() {
+    return SPAS[this.key] ?? null;
   }
 }

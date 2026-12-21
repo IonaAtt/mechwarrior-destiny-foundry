@@ -1,32 +1,92 @@
 {
   "id": "mechwarrior-destiny-unofficial",
   "title": "MechWarrior: Destiny (no oficial / unofficial)",
-  "description": "Sistema no oficial para jugar al rol narrativo MechWarrior: Destiny (Cue System) en Foundry VTT: personajes, PNJ, 'Mechs y vehículos, Tests, combate personal y a escala 'Mech, Edge y Plot Points. Necesitas el libro para jugar. Unofficial fan-made system; not affiliated with or endorsed by Topps, Catalyst Game Labs or Microsoft.",
-  "version": "0.2.0",
+  "description": "Sistema no oficial para jugar al rol narrativo MechWarrior: Destiny (Cue System) en Foundry VTT: personajes, PNJ, 'Mechs y vehículos, Tests, combate personal y a escala 'Mech, Edge y Plot Points, importador de 'Mechs .mtf con las reglas de conversión y modo tablero (Tabletop Integration) para Total Warfare / Alpha Strike con Special Pilot Abilities. Necesitas el libro para jugar. Unofficial fan-made system; not affiliated with or endorsed by Topps, Catalyst Game Labs or Microsoft.",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.371"
   },
-  "authors": [{ "name": "Iona" }],
-  "esmodules": ["module/mwd.mjs"],
-  "styles": ["styles/mwd.css"],
+  "authors": [
+    {
+      "name": "Iona"
+    }
+  ],
+  "esmodules": [
+    "module/mwd.mjs"
+  ],
+  "styles": [
+    "styles/mwd.css"
+  ],
   "languages": [
-    { "lang": "es", "name": "Español", "path": "lang/es.json" },
-    { "lang": "en", "name": "English", "path": "lang/en.json" }
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
   ],
   "documentTypes": {
     "Actor": {
-      "character": { "htmlFields": ["details.disposition", "details.history", "details.personality", "details.notes"] },
-      "npc": { "htmlFields": ["details.disposition", "details.history", "details.personality", "details.notes"] },
-      "hardware": { "htmlFields": ["notes"] }
+      "character": {
+        "htmlFields": [
+          "details.disposition",
+          "details.history",
+          "details.personality",
+          "details.notes",
+          "tabletop.notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "details.disposition",
+          "details.history",
+          "details.personality",
+          "details.notes"
+        ]
+      },
+      "hardware": {
+        "htmlFields": [
+          "notes"
+        ]
+      }
     },
     "Item": {
-      "skill": { "htmlFields": ["description"] },
-      "trait": { "htmlFields": ["description"] },
-      "weapon": { "htmlFields": ["description"] },
-      "armor": { "htmlFields": ["description"] },
-      "gear": { "htmlFields": ["description"] },
-      "weaponGroup": {}
+      "skill": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weaponGroup": {},
+      "spa": {
+        "htmlFields": [
+          "description"
+        ]
+      }
     }
   },
   "grid": {

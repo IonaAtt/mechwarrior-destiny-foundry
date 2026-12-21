@@ -39,6 +39,7 @@
   <nav class="sheet-tabs tabs" data-group="primary">
     <a class="item {{tabs.main}}" data-action="tab" data-group="primary" data-tab="main">{{localize "MWD.Tab.Main"}}</a>
     {{#unless isNpc}}<a class="item {{tabs.story}}" data-action="tab" data-group="primary" data-tab="story">{{localize "MWD.Tab.Story"}}</a>{{/unless}}
+    {{#unless isNpc}}<a class="item {{tabs.tabletop}}" data-action="tab" data-group="primary" data-tab="tabletop">{{localize "MWD.Tab.Tabletop"}}</a>{{/unless}}
     <a class="item {{tabs.notes}}" data-action="tab" data-group="primary" data-tab="notes">{{localize "MWD.Tab.Notes"}}</a>
   </nav>
 
@@ -214,6 +215,96 @@
     {{formInput fields.details.fields.history enriched=enriched.history value=system.details.history name="system.details.history" toggled=true}}
     <h3 class="mwd-section">{{localize "MWD.Sheet.Personality"}}</h3>
     {{formInput fields.details.fields.personality enriched=enriched.personality value=system.details.personality name="system.details.personality" toggled=true}}
+  </section>
+  {{/unless}}
+
+  {{#unless isNpc}}
+  <section class="tab {{tabs.tabletop}}" data-group="primary" data-tab="tabletop">
+    <p class="mwd-hint">{{localize "MWD.TW.TabHint"}}</p>
+    <div class="mwd-tw-skills">
+      <div class="mwd-tw-skill"><span class="mwd-pool-label">{{localize "MWD.TW.Gunnery"}}</span><b>{{tw.gunnery}}</b><span class="mwd-dim">{{tw.gunneryTotal}} ({{localize "MWD.Skill.gunnery"}}+{{localize "MWD.AttrShort.rfl"}})</span></div>
+      <div class="mwd-tw-skill"><span class="mwd-pool-label">{{localize "MWD.TW.Piloting"}}</span><b>{{tw.piloting}}</b><span class="mwd-dim">{{tw.pilotingTotal}} ({{localize "MWD.Skill.piloting"}}+{{localize "MWD.AttrShort.rfl"}})</span></div>
+      <div class="mwd-tw-skill"><span class="mwd-pool-label">{{localize "MWD.TW.ASSkill"}}</span><b>{{tw.as}}</b></div>
+      <label class="mwd-tw-skill">{{localize "MWD.TW.Specialty"}}<select name="system.tabletop.specialty">{{selectOptions specialtyOptions selected=system.tabletop.specialty}}</select></label>
+      <div class="mwd-pool">
+        <span class="mwd-pool-label">{{localize "MWD.TW.PlotPoints"}}</span>
+        <div class="mwd-pool-row">
+          <button type="button" data-action="changeValue" data-path="system.tabletop.plotPoints" data-delta="-1">−</button>
+          <b>{{system.tabletop.plotPoints}}</b> / 5
+          <button type="button" data-action="changeValue" data-path="system.tabletop.plotPoints" data-delta="1" data-max="5">+</button>
+        </div>
+        <button type="button" class="mwd-small" data-action="twPlot"><i class="fa-solid fa-masks-theater"></i> {{localize "MWD.Plot.Spend"}}</button>
+      </div>
+    </div>
+
+    <div class="mwd-columns">
+      <div class="mwd-col">
+        <h3 class="mwd-section">{{localize "MWD.TW.Rolls"}}</h3>
+        <div class="mwd-buttons">
+          <button type="button" data-action="twAttack"><i class="fa-solid fa-crosshairs"></i> {{localize "MWD.TW.Attack"}}</button>
+          <button type="button" data-action="twPsr"><i class="fa-solid fa-person-falling"></i> {{localize "MWD.TW.PSRTitle"}}</button>
+          <button type="button" data-action="twCon"><i class="fa-solid fa-head-side-virus"></i> {{localize "MWD.TW.Consciousness"}}</button>
+          <button type="button" data-action="twCrit"><i class="fa-solid fa-burst"></i> {{localize "MWD.TW.CritTitle"}}</button>
+          <button type="button" data-action="twHeat"><i class="fa-solid fa-temperature-high"></i> {{localize "MWD.TW.HeatTitle"}}</button>
+        </div>
+
+        <h3 class="mwd-section">{{localize "MWD.TW.PilotDamage"}} <span class="mwd-dim">{{#if tw.conTarget}}{{localize "MWD.TW.ConNext"}} {{conTargetLabel}}{{/if}}</span></h3>
+        <div class="mwd-tw-hits">
+          {{#each pilotHits}}<a class="mwd-pip {{#if filled}}on{{/if}}" data-action="twHitPip" data-index="{{index}}" title="{{con}}"></a>{{/each}}
+          <button type="button" class="mwd-small" data-action="twAddHit"><i class="fa-solid fa-plus"></i> {{localize "MWD.TW.AddHit"}}</button>
+          <button type="button" class="mwd-small" data-action="twStunned">{{#if system.tabletop.crewStunned}}<i class="fa-solid fa-check"></i> {{/if}}{{localize "MWD.TW.CrewStunned"}}</button>
+        </div>
+        {{#if tw.dead}}<p class="mwd-flag">{{localize "MWD.TW.Dead"}}</p>{{/if}}
+
+        <h3 class="mwd-section">{{localize "MWD.TW.Spas"}} <span class="mwd-dim">{{tw.cpSpent}}/{{tw.cpLimit}} CP · {{tw.spaCount}}/{{tw.spaMax}}</span>
+          <span class="mwd-controls"><a data-action="twAddSpa" title="{{localize 'MWD.TW.AddSpa'}}"><i class="fa-solid fa-plus"></i></a></span>
+        </h3>
+        {{#if overBudget}}<p class="mwd-hint mwd-warn">{{localize "MWD.TW.OverBudget"}}</p>{{/if}}
+        {{#each conflicts}}<p class="mwd-hint mwd-warn">{{this}}</p>{{/each}}
+        <ul class="mwd-list">
+          {{#each spas}}
+          <li class="mwd-row {{#if lost}}mwd-lost{{/if}}" data-item-id="{{id}}">
+            <a data-action="editItem" title="{{summary}}">{{name}}{{#if choice}} <span class="mwd-dim">({{choice}})</span>{{/if}}</a>
+            <span class="mwd-dim">{{cp}} CP{{#if refs}} · {{refs}}{{/if}}</span>
+            {{#if lucky}}<span class="mwd-dim">{{uses}}</span>{{/if}}
+            <a data-action="twToggleLost" title="{{localize 'MWD.TW.LostToggle'}}"><i class="fa-solid {{#if lost}}fa-user-injured{{else}}fa-user-check{{/if}}"></i></a>
+            <span class="mwd-row-controls"><a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a></span>
+          </li>
+          {{else}}<li class="mwd-empty">{{localize "MWD.TW.NoSpas"}}</li>{{/each}}
+        </ul>
+
+        <h3 class="mwd-section">{{localize "MWD.TW.SecondarySkills"}}</h3>
+        <p class="mwd-hint">{{localize "MWD.TW.SecondaryHint"}}</p>
+        <ul class="mwd-list">
+          {{#each secondarySkills}}
+          <li class="mwd-row" data-item-id="{{id}}"><a class="mwd-roll" data-action="twSecondary"><i class="fa-solid fa-dice-d6"></i> {{name}}</a><b class="mwd-bonus">{{bonus}}</b></li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="mwd-col">
+        <h3 class="mwd-section">{{localize "MWD.TW.AfterBattle"}}</h3>
+        <div class="mwd-form-grid">
+          <label>{{localize "MWD.TW.BattleXP"}}<input type="number" name="system.tabletop.battleXP" value="{{system.tabletop.battleXP}}" min="0"></label>
+          <label>{{localize "MWD.TW.FameCurrent"}}<input type="number" name="system.tabletop.fame.current" value="{{system.tabletop.fame.current}}" min="0"></label>
+          <label>{{localize "MWD.TW.FameTotal"}}{{#if fameTier}} <span class="mwd-medal">{{fameTier}}</span>{{/if}}<input type="number" name="system.tabletop.fame.total" value="{{system.tabletop.fame.total}}" min="0"></label>
+        </div>
+        <div class="mwd-buttons">
+          <button type="button" data-action="twEarnXP"><i class="fa-solid fa-star"></i> {{localize "MWD.TW.EarnXP"}}</button>
+          <button type="button" data-action="twPostBattle"><i class="fa-solid fa-screwdriver-wrench"></i> {{localize "MWD.TW.PostBattle"}}</button>
+          <button type="button" data-action="twFame"><i class="fa-solid fa-medal"></i> {{localize "MWD.TW.FameTitle"}}</button>
+          <button type="button" data-action="twReturn"><i class="fa-solid fa-person-walking-arrow-right"></i> {{localize "MWD.TW.Return"}}</button>
+        </div>
+
+        <h3 class="mwd-section">{{localize "MWD.TW.Medals"}}</h3>
+        <div class="mwd-form-grid">
+          {{#each medalCounts}}
+          <label>{{label}}{{#if tier}} <span class="mwd-medal {{tier}}">{{tierLabel}}</span>{{/if}}<input type="number" name="system.tabletop.counts.{{key}}" value="{{value}}" min="0"></label>
+          {{/each}}
+        </div>
+        <label class="mwd-wide">{{localize "MWD.TW.MedalNotes"}}<input type="text" name="system.tabletop.medals" value="{{system.tabletop.medals}}"></label>
+      </div>
+    </div>
   </section>
   {{/unless}}
 

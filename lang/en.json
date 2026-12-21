@@ -11,7 +11,8 @@
       "weapon": "Personal weapon",
       "armor": "Armor",
       "gear": "Inventory item",
-      "weaponGroup": "Weapon Group"
+      "weaponGroup": "Weapon Group",
+      "spa": "Special Pilot Ability"
     }
   },
   "MWD": {
@@ -233,7 +234,9 @@
       "weapon": "New weapon",
       "armor": "New armor",
       "gear": "New item",
-      "weaponGroup": "New Weapon Group"
+      "weaponGroup": "New Weapon Group",
+      "hardware": "New unit",
+      "spa": "New SPA"
     },
     "Life": {
       "faction": "Faction",
@@ -250,7 +253,8 @@
       "Story": "Story",
       "Notes": "Notes",
       "Combat": "Combat",
-      "Setup": "Setup"
+      "Setup": "Setup",
+      "Tabletop": "Total Warfare"
     },
     "SheetName": {
       "Character": "Character sheet (MW: Destiny)",
@@ -522,7 +526,653 @@
       "Unconscious": "The pilot is unconscious.",
       "GroupDestroyed": "That Weapon Group is destroyed.",
       "NoJumpJets": "This unit has no jump jets.",
-      "AlreadyJumped": "You already jumped this Narration."
+      "AlreadyJumped": "You already jumped this Narration.",
+      "NoPilot": "This unit has no pilot assigned."
+    },
+    "Import": {
+      "Button": "Import .mtf",
+      "Title": "Import MegaMek 'Mechs (.mtf)",
+      "Hint": "Pick one or more MegaMek .mtf files. Each one becomes a Destiny unit converted with the Hardware Conversion Rules (pp. 79–82).",
+      "Note": "Damage and heat follow the book's formulas. Range profiles and the base damage of cluster launchers are estimates: check them against the book's table. The full TW record is kept in the Total Warfare tab.",
+      "Done": "{count} unit(s) imported.",
+      "Error": "Could not import {file}: {error}",
+      "FlamerNote": "Flamer: 1 damage or H (your choice)"
+    },
+    "TW": {
+      "TabHint": "To play a battle with the Total Warfare or Alpha Strike rules using this character (Tabletop Integration, pp. 175–194).",
+      "HwHint": "The unit's Total Warfare record for tabletop play. The .mtf importer fills it in; you can also type it.",
+      "Gunnery": "TW Gunnery",
+      "Piloting": "TW Piloting",
+      "ASSkill": "AS Skill",
+      "Specialty": "Specialty",
+      "PlotPoints": "TW Plot Points",
+      "SpendPlot": "Spend Plot Point (TW/AS)",
+      "Rolls": "TW rolls",
+      "Attack": "Fire",
+      "AttackTitle": "TW attack: {name}",
+      "Weapon": "Weapon",
+      "Dmg": "damage",
+      "Min": "min.",
+      "SpasInPlay": "SPAs that apply",
+      "AttackerMove": "Attacker movement",
+      "Move": {
+        "stationary": "Stationary",
+        "walked": "Walked",
+        "ran": "Ran",
+        "jumped": "Jumped"
+      },
+      "Prone": "Attacker prone",
+      "TargetHexes": "Hexes the target moved",
+      "TargetJumped": "Target jumped",
+      "Distance": "Distance (hexes)",
+      "RangeBand": "Range",
+      "Range": {
+        "short": "Short",
+        "medium": "Medium",
+        "long": "Long",
+        "extreme": "Extreme"
+      },
+      "Terrain": "Terrain and cover",
+      "Heat": "Heat",
+      "TargetArc": "Side of the target hit",
+      "Arc": {
+        "front": "Front",
+        "left": "Left",
+        "right": "Right",
+        "rear": "Rear"
+      },
+      "Secondary": "Target",
+      "Primary": "Primary",
+      "SecondaryFront": "Secondary, front arc",
+      "SecondarySide": "Secondary, side or rear arc",
+      "Immobile": "Immobile target (shut down, pilot unconscious)",
+      "Indirect": "Indirect fire",
+      "Spotter": "Spotter modifier (its movement, +1 if it fired)",
+      "AimedShot": "Aimed shot at",
+      "NoAim": "No aimed shot",
+      "AimHint": "Aimed shot: against an immobile target, or an active one with a targeting computer, Marksman or Sharpshooter (+3, never the head). On a hit, 6–8 on 2D6 strikes the chosen location.",
+      "CantAim": "Aiming at an active target needs a targeting computer, Marksman, Sharpshooter or Cluster Hitter.",
+      "NoHeadAim": "You can only aim at the head of an immobile target.",
+      "AimedAt": "Aimed at {loc}",
+      "AimedHit": "2D6 {r}: hits {loc}, the chosen location",
+      "AimedMiss": "2D6 {r}: misses the aim point; normal table: {loc}",
+      "NotUsed": "Not used",
+      "BloodTarget": "Against the chosen target (–1)",
+      "BloodOther": "Against another target (+2)",
+      "ClusterFocus": "Cluster Hitter focused attack (all to one location)",
+      "ClusterOther": "Other Cluster Hits Table modifier (Artemis…)",
+      "InEnvironment": "In their environment ({env}): –1 to the attack",
+      "ClusterLine": "Cluster 2D6 {r} ({mod}): {hits} of {size}",
+      "DamageAt": "{n} damage:",
+      "Rear": "rear",
+      "TAC": "possible critical (TAC)",
+      "SharpshooterCrit": "Sharpshooter extra critical: 2D6 {r} → {result}",
+      "HumanTRONote": "Human TRO: +1 to this attack's critical hit rolls.",
+      "HeatNote": "+{n} heat (total {total}).",
+      "Mod": {
+        "attackerMove": "Attacker movement",
+        "prone": "Prone",
+        "targetMove": "Target movement",
+        "range": "Range",
+        "minRange": "Minimum range",
+        "terrain": "Terrain",
+        "heat": "Heat",
+        "secondary": "Secondary target",
+        "indirect": "Indirect fire",
+        "immobile": "Immobile target",
+        "aimed": "Aimed shot",
+        "aimedHead": "Aimed at the head",
+        "targetingComputer": "Targeting computer",
+        "weaponSpecialist": "Weapon Specialist",
+        "bloodStalker": "Blood Stalker",
+        "other": "Other"
+      },
+      "TargetNumber": "Needs",
+      "PlotReroll": "Reroll (Plot Point)",
+      "PlotBoost": "+1 (Plot Point)",
+      "LuckyReroll": "Reroll with Lucky",
+      "LogReroll": "{name} spent a Plot Point to reroll.",
+      "LogBoost": "{name} spent a Plot Point for +1.",
+      "LogLucky": "{name} rerolled with Lucky.",
+      "PSRTitle": "Piloting Skill Roll",
+      "Reason": "Reason",
+      "PSR": {
+        "fall": "Avoid falling",
+        "damage20": "20+ damage in one phase",
+        "kick": "Kicked, pushed or charged",
+        "skid": "Avoid skidding",
+        "terrain": "Difficult terrain",
+        "standUp": "Standing up",
+        "other": "Other"
+      },
+      "PSRMods": "Roll modifiers (damage, terrain…)",
+      "PSRHint": "Tick the SPAs that apply to this particular roll.",
+      "Half": "half the penalty",
+      "WhenFall": "falls and fall damage",
+      "WhenSkid": "skids and sideslips",
+      "WhenQuad": "four-legged 'Mech",
+      "WhenTerrain": "in their terrain",
+      "WhenEnvironment": "in their environment",
+      "Consciousness": "Consciousness",
+      "ConTitle": "Consciousness Roll ({n} damage)",
+      "ConNext": "Consciousness:",
+      "Conscious": "Stays conscious",
+      "Unconscious": "Unconscious",
+      "NoPilotDamage": "The pilot has no damage.",
+      "PilotKilled": "{name} dies from their injuries.",
+      "Dead": "Dead",
+      "HeatTitle": "Heat roll",
+      "HeatCheck": "Roll",
+      "AvoidShutdown": "Avoid shutdown",
+      "AvoidAmmo": "Avoid ammo explosion",
+      "NoHeatRoll": "No roll needed at this heat.",
+      "BaseTarget": "Table target: {n}",
+      "EndTurnHeat": "End of turn: dissipate heat",
+      "CritTitle": "Critical hit chance",
+      "Location": "Location",
+      "NoCrit": "No critical hit",
+      "CritN": "{n} critical hit(s): roll on the critical hit table",
+      "BlownOff": "Limb or head blown off!",
+      "PilotDamage": "Pilot damage",
+      "AddHit": "Take damage",
+      "CrewStunned": "Crew stunned",
+      "LoseSpa": "SPA lost",
+      "LoseSpaText": "Each point of damage (or Crew Stunned) loses one SPA until healed between games. Choose which.",
+      "Lose": "Lose",
+      "SpaLost": "{name} loses {spa} until healed.",
+      "Spas": "Special Pilot Abilities",
+      "Spa": "SPA",
+      "AddSpa": "Add SPA",
+      "NoSpas": "No SPAs.",
+      "SpaCustom": "Other (custom)",
+      "SpaGroup": {
+        "general": "General",
+        "terrain": "Terrain Master",
+        "air": "Airborne only",
+        "infantry": "Infantry only"
+      },
+      "SpaBudget": "{cp} of {max} CP spent; {n} of {maxN} SPAs (by experience level).",
+      "LuckyCp": "CP (Lucky only: 1–4)",
+      "SpaChoice": "Choice",
+      "SpaChoiceHint": "What the SPA asks for: the weapon for Weapon Specialist or Sandblaster (e.g. \"Medium Laser\"), the range for Range Master (medium, long or extreme), the environment for Environmental Specialist, or the unit type for Human TRO.",
+      "LuckyLeft": "Rerolls left",
+      "LostToggle": "Lost to damage",
+      "OverBudget": "This character has more SPAs or CP than their experience level allows.",
+      "SpaConflict": "{a} can't be combined with {b}.",
+      "Refs": "Rules",
+      "SpaBook": "Full text in the book, pp. 178–188",
+      "Units": {
+        "any": "Any unit",
+        "mech": "'Mechs and ProtoMechs",
+        "vehicle": "Ground combat vehicles",
+        "mechAero": "'Mechs and aerospace fighters",
+        "nonInfantry": "Any non-infantry unit",
+        "nonAir": "Any non-airborne unit",
+        "air": "Airborne units",
+        "infantry": "Infantry"
+      },
+      "SecondarySkills": "Secondary Skills",
+      "SecondaryTitle": "Secondary Skill",
+      "SecondaryHint": "A normal Destiny Test at –1 per box of pilot damage. On a success: +1 (positive) or –1 (negative) to the target's Primary Skill rolls for two turns, or a story effect. One per turn; effects don't stack.",
+      "AfterBattle": "After the battle",
+      "BattleXP": "Battle XP",
+      "BattleXPHave": "Battle XP available: {n}",
+      "EarnXP": "Earn Battle XP",
+      "XPEarned": "{name} earns {n} Battle XP.",
+      "Add": "Add",
+      "Apply": "Apply",
+      "XP": {
+        "survived": "Survived the mission",
+        "lightMech": "Light 'Mechs destroyed",
+        "mediumMech": "Medium 'Mechs destroyed",
+        "heavyMech": "Heavy 'Mechs destroyed",
+        "assaultMech": "Assault 'Mechs destroyed",
+        "lightVehicle": "Light vehicles destroyed",
+        "mediumVehicle": "Medium vehicles destroyed",
+        "heavyVehicle": "Heavy vehicles destroyed",
+        "assaultVehicle": "Assault vehicles destroyed",
+        "lightFighter": "Light fighters destroyed",
+        "mediumFighter": "Medium fighters destroyed",
+        "heavyFighter": "Heavy fighters destroyed",
+        "infantry": "Infantry squads/platoons destroyed",
+        "crippled": "Targets crippled (TW p. 258)",
+        "retreated": "Enemies forced to withdraw",
+        "objective": "Objectives destroyed or secured",
+        "sharedAdjust": "Shared kill adjustment (±)",
+        "unused": "Unused Plot Points: {n} → +{xp} Battle XP (and they are lost).",
+        "sharedHint": "A shared kill is divided between the characters, rounded down (minimum 1). Subtract the difference here."
+      },
+      "PostBattle": "Post-Battle Actions",
+      "PB": {
+        "action": "Action",
+        "amount": "Amount (boxes to heal, the SPA's CP, or the base repair cost)",
+        "hint": "Repairs, purchases and salvage don't change the 'Mech sheet: they only take the Battle XP. Rebuild and Salvage use that unit's repair cost as the amount.",
+        "pay": "Pay",
+        "heal": "Heal the pilot (1 per 2 boxes; all of them: {n})",
+        "improve": "Raise Destiny {skill} by 1 ({n} Battle XP)",
+        "buySpa": "Buy an SPA (CP × 5)",
+        "rebuild": "Rebuild a destroyed unit (repair + 1)",
+        "salvage": "Salvage a unit (repair ÷ 2, rounded up)",
+        "rearm": "Rearm",
+        "repairLightMediumMech": "Repair light/medium 'Mech",
+        "repairHeavyAssaultMech": "Repair heavy/assault 'Mech",
+        "repairLightMediumVehicle": "Repair light/medium vehicle",
+        "repairHeavyAssaultVehicle": "Repair heavy/assault vehicle",
+        "repairLightFighter": "Repair light fighter",
+        "repairMediumFighter": "Repair medium fighter",
+        "repairHeavyFighter": "Repair heavy fighter",
+        "buyLightMech": "Buy light 'Mech",
+        "buyMediumMech": "Buy medium 'Mech",
+        "buyHeavyMech": "Buy heavy 'Mech",
+        "buyAssaultMech": "Buy assault 'Mech",
+        "buyLightVehicle": "Buy light vehicle",
+        "buyMediumVehicle": "Buy medium vehicle",
+        "buyHeavyVehicle": "Buy heavy vehicle",
+        "buyAssaultVehicle": "Buy assault vehicle",
+        "buyLightFighter": "Buy light fighter",
+        "buyMediumFighter": "Buy medium fighter",
+        "buyHeavyFighter": "Buy heavy fighter",
+        "healed": "Heals {n} box(es) of pilot damage",
+        "improved": "{skill} rises to {n}",
+        "boughtSpa": "Buys a {cp} CP SPA (add it to the list)",
+        "onlyOnce": "Only one Skill can be improved between games.",
+        "noSkill": "The character doesn't have that Skill for the chosen specialty.",
+        "notEnough": "Not enough Battle XP."
+      },
+      "FameTitle": "Fame",
+      "FameHave": "Current Fame {current} (career total: {total}).",
+      "FameMode": "What to do",
+      "FameAdd": "Add Fame for a feat",
+      "FameConvert": "Trade 10 Fame for 1 Battle XP",
+      "FameCheat": "Cheat Death (25+, spends all current Fame)",
+      "FameEvent": "Feat",
+      "FameTimes": "Times",
+      "FameExtra": "Extra Fame (the 'Mech's or unit's Fame value)",
+      "FameHint": "David vs. Goliath and killing the pilot add to the 'Mech's or unit's Fame value: put that in \"Extra Fame\". If the character dies, all Fame is lost.",
+      "FameAdded": "{n} Fame ({what})",
+      "FameConverted": "trades Fame for {xp} Battle XP",
+      "FameCheated": "cheats death, spending {n} Fame",
+      "FameLow": "Not enough Fame.",
+      "FameCurrent": "Current Fame",
+      "FameTotal": "Total Fame",
+      "Fame": {
+        "lightMech": "Destroy a light 'Mech",
+        "mediumMech": "Destroy a medium 'Mech",
+        "heavyMech": "Destroy a heavy 'Mech",
+        "assaultMech": "Destroy an assault 'Mech",
+        "vehicle": "Destroy a combat vehicle",
+        "fighter": "Destroy an aerospace fighter",
+        "emplacement": "Destroy a gun emplacement or mission building",
+        "davidGoliath": "David vs. Goliath (+2 to the 'Mech's value)",
+        "bully": "Bully (no destruction award)",
+        "killPilot": "Kill the pilot in the cockpit (+1 to the unit's value)",
+        "killEjected": "Kill an ejected pilot",
+        "limbBlown": "Blow off a limb or head",
+        "stillStanding": "Still standing: three Piloting Skill Rolls in one phase",
+        "dfa": "Successful Death from Above",
+        "improvised": "Melee attack with an improvised weapon",
+        "leftField": "Leave the battlefield"
+      },
+      "Medals": "Medals",
+      "MedalNotes": "Medals earned (notes)",
+      "Bronze": "Bronze",
+      "Silver": "Silver",
+      "Gold": "Gold",
+      "Count": {
+        "lightMech": "Light 'Mechs destroyed",
+        "mediumMech": "Medium 'Mechs destroyed",
+        "heavyMech": "Heavy 'Mechs destroyed",
+        "assaultMech": "Assault 'Mechs destroyed",
+        "headHits": "Head hits scored",
+        "crits": "Critical hits scored",
+        "snakeEyes": "Snake eyes",
+        "pilotDamage": "Pilot damage taken"
+      },
+      "Return": "Back to Destiny",
+      "ReturnText": "Leftover Battle XP ({bxp}) becomes {xp} Destiny XP. Pilot damage becomes {pips} boxes of Physical damage (bypassing armor). Lost SPAs come back.",
+      "ReturnUnit": "{name} wasn't repaired: apply double the Graceful Withdrawal damage (six 1-point hits)",
+      "ReturnXP": "+{xp} Destiny XP",
+      "StartBattle": "Start TW battle",
+      "StartBattleText": "Every character starts with TW Plot Points equal to their Edge (max 5), gets their Lucky uses back, and the GM's TW pool goes back to 0. Continue?",
+      "StartBattleDone": "TW battle ready.",
+      "GMPool": "GM Plot Points (TW/AS)",
+      "GMPoolShort": "TW PP",
+      "GMPoolHave": "The GM's TW pool has {n}.",
+      "GMSpend": "Spend GM Plot Point (TW)",
+      "GMSpent": "The GM spends a Plot Point",
+      "GMRules": "Only against the players' units, one per situation, and never to cancel a player's Plot Point.",
+      "PlotSpent": "{name} spends {n} Plot Point(s)",
+      "SelfOnly": "self only",
+      "CostN": "costs {n}",
+      "OnePerSituation": "One Plot Point per situation. The GM's TW pool gains one per expenditure.",
+      "PlotGroup": {
+        "defensive": "Defensive",
+        "offensive": "Offensive",
+        "neutral": "Neutral"
+      },
+      "Plot": {
+        "avoidAmmo": {
+          "name": "Avoid Ammo Explosion",
+          "text": "Ignore one ammo-explosion critical; the attacker rerolls the critical hit."
+        },
+        "avoidCrit": {
+          "name": "Avoid Critical Hit",
+          "text": "Ignore a critical hit before the slot is rolled. Also turns a blown-off limb into two criticals, or two criticals into one."
+        },
+        "avoidFall": {
+          "name": "Avoid Fall/Crash",
+          "text": "A failed Piloting/Driving Skill Roll counts as a success."
+        },
+        "avoidShutdown": {
+          "name": "Avoid Shutdown",
+          "text": "A failed shutdown roll counts as a success."
+        },
+        "alterTerrain": {
+          "name": "Alter Terrain",
+          "text": "Change the terrain of one hex (or a 4\" area in AS). Not buildings."
+        },
+        "takeHit": {
+          "name": "Take the Hit",
+          "text": "When an adjacent friendly unit is hit, take some or all of the damage (GM's call)."
+        },
+        "triggerAmmo": {
+          "name": "Trigger Ammo Explosion",
+          "text": "Your critical hit goes to an ammo slot without a roll, or an enemy fails its heat ammo roll."
+        },
+        "triggerCrit": {
+          "name": "Trigger Critical Hit",
+          "text": "If you damaged internal structure, cause one critical hit without a roll."
+        },
+        "triggerFall": {
+          "name": "Trigger Fall/Crash",
+          "text": "An enemy unit automatically fails its Piloting Skill Roll."
+        },
+        "triggerShutdown": {
+          "name": "Trigger Shutdown",
+          "text": "An enemy unit automatically fails its heat shutdown roll."
+        },
+        "glitch": {
+          "name": "Trigger Hardware Glitch",
+          "text": "Cancel the bonuses of one piece of enemy equipment for two turns (Artemis, targeting computer…)."
+        },
+        "blowLimb": {
+          "name": "Blow Limb Off",
+          "text": "Turn two critical hits (10–11) into Limb Blown Off. Not on the torso."
+        },
+        "boost": {
+          "name": "Boost Roll",
+          "text": "+1 to one of your rolls (not a natural 11 into a 12)."
+        },
+        "reroll": {
+          "name": "Reroll",
+          "text": "Force a reroll of any one roll, yours or an opponent's."
+        },
+        "pushLimit": {
+          "name": "Push It to the Limit",
+          "text": "+1 MP (or 2\" in AS) in your next Movement Phase."
+        },
+        "initiative": {
+          "name": "Take the Initiative",
+          "text": "If you lose Initiative, win it this turn instead. Not two turns in a row."
+        }
+      },
+      "Config": "Configuration",
+      "Biped": "Biped",
+      "Quad": "Quad",
+      "Tripod": "Tripod",
+      "Walk": "Walk (MP)",
+      "Run": "Run (MP)",
+      "Jump": "Jump (MP)",
+      "HeatSinks": "Heat sinks",
+      "Dissipation": "Dissipation per turn",
+      "TargetingComputer": "Targeting computer",
+      "Weapons": "Weapons (TW)",
+      "NoWeapons": "No weapons.",
+      "Loc": "Loc.",
+      "Rack": "Rack",
+      "Shots": "Shots",
+      "WeaponsHint": "Rack: missiles per salvo (0 if it isn't a cluster weapon). Shots: 2 for Ultra, up to 6 for Rotary. Firing adds the weapon's heat.",
+      "Sections": "Armor and structure (TW)",
+      "CreateSections": "Create empty sections",
+      "CreateSectionsConfirm": "The current sections will be deleted. Continue?",
+      "NoSections": "No sections: import an .mtf or create them empty."
+    },
+    "TWLoc": {
+      "hd": "Head",
+      "ct": "Center torso",
+      "lt": "Left torso",
+      "rt": "Right torso",
+      "la": "Left arm",
+      "ra": "Right arm",
+      "ll": "Left leg",
+      "rl": "Right leg",
+      "cl": "Center leg",
+      "fll": "Front left leg",
+      "frl": "Front right leg",
+      "rll": "Rear left leg",
+      "rrl": "Rear right leg"
+    },
+    "SPA": {
+      "animalMimicry": {
+        "name": "Animal Mimicry",
+        "text": "Quads or animal-looking 'Mechs: –1 to quad Piloting Skill Rolls, woods and jungle cost 1 MP less, +1 to Morale Checks (–1 to Demoralizer)."
+      },
+      "antagonizer": {
+        "name": "Antagonizer",
+        "text": "Instead of firing, a Piloting roll at +4 against an enemy within 10 hexes in line of sight: it is enraged for turns equal to the margin and can only go after you."
+      },
+      "bloodStalker": {
+        "name": "Blood Stalker",
+        "text": "Pick one enemy per scenario: –1 to hit it and +2 against anyone else, until it withdraws or falls."
+      },
+      "clusterHitter": {
+        "name": "Cluster Hitter",
+        "text": "+1 on the Cluster Hits Table, or an aimed shot with a cluster weapon (like Marksman) that puts every hit in the chosen location."
+      },
+      "combatIntuition": {
+        "name": "Combat Intuition",
+        "text": "Focus in the End Phase (1 pilot damage, no Consciousness Roll): next turn you act last or preempt one chosen unit."
+      },
+      "crossCountry": {
+        "name": "Cross-Country",
+        "text": "Ground vehicles: water counts one depth shallower and you can cross restricted woods, rubble or rough terrain, paying twice a 'Mech's MP."
+      },
+      "demoralizer": {
+        "name": "Demoralizer",
+        "text": "Instead of firing, a Piloting roll at +4 against an enemy within 10 hexes: next turn it can only walk, can't approach you, and has +1 to hit you."
+      },
+      "dodge": {
+        "name": "Dodge",
+        "text": "Against physical attacks: a Piloting roll; if your margin beats the attack's, it misses. The same margin is used for every physical attack that turn."
+      },
+      "eaglesEyes": {
+        "name": "Eagle's Eyes",
+        "text": "Acts as a 1-hex active probe (or +1 to yours); +2 to the target number of mines and traps, and –2 to clear them."
+      },
+      "environmentalSpecialist": {
+        "name": "Environmental Specialist",
+        "text": "In the chosen weather, halve movement and Piloting penalties (round down) and –1 to your attacks if that weather affects them."
+      },
+      "fistFire": {
+        "name": "Fist Fire",
+        "text": "After a punch or physical weapon attack that deals damage, fire one weapon in that arm at –1; a hit strikes the same location."
+      },
+      "forwardObserver": {
+        "name": "Forward Observer",
+        "text": "When spotting for artillery: –1 to the artillery attack, an extra –2 while adjusting fire, and spotting doesn't penalize your own attacks."
+      },
+      "heavyLifter": {
+        "name": "Heavy Lifter",
+        "text": "Lift, carry, drag and throw 50% more than normal (lifting capacity, TW p. 261)."
+      },
+      "hopper": {
+        "name": "Hopper",
+        "text": "When a leg is blown off you can stay standing with a Piloting roll (+5); if you fall, –2 to the fall damage roll. On one leg you can hop 2 MP as running movement."
+      },
+      "hotDog": {
+        "name": "Hot Dog",
+        "text": "–1 to the target number of overheating rolls: shutdown, ammo explosion, pilot damage and random movement."
+      },
+      "humanTRO": {
+        "name": "Human TRO",
+        "text": "Instantly recognize variants of one chosen unit type: +1 on the Determining Critical Hits Table (TW p. 124) against it."
+      },
+      "ironWill": {
+        "name": "Iron Will",
+        "text": "+2 to the target number of Animal Mimicry, Antagonizer or Demoralizer used on you; –2 to avoid routing or to recover nerve."
+      },
+      "jumpingJack": {
+        "name": "Jumping Jack",
+        "text": "Your attacker movement modifier for jumping is +1 instead of +3."
+      },
+      "lucky": {
+        "name": "Lucky",
+        "text": "For each CP (1–4), reroll one failed attack or Piloting Skill Roll per scenario. The second result stands."
+      },
+      "maneuveringAce": {
+        "name": "Maneuvering Ace",
+        "text": "Bipeds and VTOLs can make the quad lateral shift (TW p. 50) and quads pay 1 MP less; –1 to rolls to avoid skids and sideslips."
+      },
+      "marksman": {
+        "name": "Marksman",
+        "text": "Stationary, no physical attacks, one weapon only: an aimed shot as with a targeting computer (TW p. 143). With an active targeting computer, –2."
+      },
+      "meleeMaster": {
+        "name": "Melee Master",
+        "text": "One extra punch, kick, club or hatchet attack in the Physical Attack Phase, even with a Charge or DFA."
+      },
+      "meleeSpecialist": {
+        "name": "Melee Specialist",
+        "text": "–1 to hit with physical attacks and +1 damage when they hit."
+      },
+      "multiTasker": {
+        "name": "Multi-Tasker",
+        "text": "Secondary targets (TW pp. 109–110): +0 in the front arc and +1 in the side or rear arcs."
+      },
+      "naturalGrace": {
+        "name": "Natural Grace",
+        "text": "Extra –1 to avoid falls and their damage, buildings or mines; one more hexside of torso twist; cheaper movement in ultra-heavy terrain and other tricks."
+      },
+      "obliqueArtilleryman": {
+        "name": "Oblique Artilleryman",
+        "text": "+10% range for your artillery and 2 hexes less scatter on a miss."
+      },
+      "obliqueAttacker": {
+        "name": "Oblique Attacker",
+        "text": "–1 to indirect fire (TW p. 111) and you can fire indirectly without a spotter."
+      },
+      "rangeMaster": {
+        "name": "Range Master",
+        "text": "Pick a range band other than short: its modifiers swap with the short range modifiers."
+      },
+      "sandblaster": {
+        "name": "Sandblaster",
+        "text": "With the chosen cluster weapon: +4 on the Cluster Hits Table at short range, +3 at medium, +2 at long or extreme."
+      },
+      "sharpshooter": {
+        "name": "Sharpshooter",
+        "text": "As Marksman, and every aimed shot that hits rolls an extra critical hit check (TW pp. 123–124) even through armor."
+      },
+      "slugger": {
+        "name": "Slugger",
+        "text": "Wield improvised clubs (TW pp. 145–146) one-handed and fire the torso and free-arm weapons."
+      },
+      "sniper": {
+        "name": "Sniper",
+        "text": "Range modifiers are halved: medium +1, long +2, extreme +3."
+      },
+      "speedDemon": {
+        "name": "Speed Demon",
+        "text": "If you make no attacks this turn: +1 Running MP and +2 Sprinting MP."
+      },
+      "standAside": {
+        "name": "Stand-Aside",
+        "text": "To pass through an enemy hex: Piloting at +2 (+1 per weight class they outweigh you, –2 per class you outweigh them). Success costs 1 extra MP; failure loses half your remaining MP."
+      },
+      "streetFighter": {
+        "name": "Street Fighter",
+        "text": "Make your physical attacks during the Weapon Attack Phase, with the usual restrictions. No second physical attack in the Physical Attack Phase."
+      },
+      "swordsman": {
+        "name": "Swordsman",
+        "text": "With melee weapons: an aimed shot as with a targeting computer (TW p. 143), or a piercing strike at +2 that rolls an extra critical check (–1 while armored)."
+      },
+      "tacticalGenius": {
+        "name": "Tactical Genius",
+        "text": "If you are the force commander, you may reroll Initiative; the second roll stands."
+      },
+      "dragRacer": {
+        "name": "Terrain Master: Drag Racer",
+        "text": "Wheeled or tracked vehicles on pavement or ice: +1 Cruise, +2 Flank, +3 Sprint MP; –2 to Driving rolls and a forward lateral shift (TW p. 50)."
+      },
+      "forestRanger": {
+        "name": "Terrain Master: Forest Ranger",
+        "text": "Woods and jungle cost 1 MP less and –1 to Piloting in jungle; when walking, +1 to hit you inside woods."
+      },
+      "frogman": {
+        "name": "Terrain Master: Frogman",
+        "text": "In Depth 2+ water, 1 MP less and –1 to Piloting while submerged; +2 to Crush Depth Checks."
+      },
+      "mountaineer": {
+        "name": "Terrain Master: Mountaineer",
+        "text": "Gravel, rough terrain, rubble and level changes cost 1 MP less, and –1 to Piloting there."
+      },
+      "nightwalker": {
+        "name": "Terrain Master: Nightwalker",
+        "text": "Ignore darkness movement costs while walking (reduce others by 1). Gunnery is not affected."
+      },
+      "swampBeast": {
+        "name": "Terrain Master: Swamp Beast",
+        "text": "Mud and swamp cost 1 MP less and –1 to Piloting (bogging down too); when running, kick up mud for +1 against attacks on you."
+      },
+      "weaponSpecialist": {
+        "name": "Weapon Specialist",
+        "text": "–2 to hit with the chosen weapon (e.g. Medium Laser)."
+      },
+      "zweihander": {
+        "name": "Zweihander",
+        "text": "Two-handed attacks: +1 damage per 10 tons, but you roll a critical check on your own arm; on a miss, a Piloting roll to avoid falling. Destroys improvised clubs."
+      },
+      "dustOff": {
+        "name": "Dust-Off",
+        "text": "Vertical-landing aircraft can land, lift off or hover in woods or jungle with a Piloting roll (+1 to +3 by density)."
+      },
+      "goldenGoose": {
+        "name": "Golden Goose",
+        "text": "Extra –1 on Strike attacks and –2 when bombing; a missed bomb scatters 2 hexes less."
+      },
+      "groundHugger": {
+        "name": "Ground-Hugger",
+        "text": "–1 on Strafe and Strike; two 1–3 hex strafing runs or two Strikes in one turn."
+      },
+      "rideTheWash": {
+        "name": "Ride the Wash",
+        "text": "At low altitude and full speed: cheaper maneuvers, and your wake forces other aircraft to roll at +3 to stay in control."
+      },
+      "shakyStick": {
+        "name": "Shaky Stick",
+        "text": "+1 to hit you from the ground during your air-to-ground attacks."
+      },
+      "windWalker": {
+        "name": "Wind Walker",
+        "text": "–1 to rolls to cross the space/atmosphere interface and to land (crash landings too)."
+      },
+      "lightHorseman": {
+        "name": "Light Horseman",
+        "text": "Beast-mounted infantry: +1 MP and 1 MP less in woods and rough terrain."
+      },
+      "footCavalry": {
+        "name": "Foot Cavalry",
+        "text": "Foot infantry: +1 MP, 1 MP less in difficult terrain and buildings, and can move and fire in the same turn."
+      },
+      "heavyHorse": {
+        "name": "Heavy Horse",
+        "text": "Beast-mounted infantry: +50% damage but –1 MP."
+      },
+      "urbanGuerrilla": {
+        "name": "Urban Guerrilla",
+        "text": "–1 to hit your infantry in urban terrain and no double damage in the open; once per scenario a local support platoon appears."
+      }
     }
   }
 }

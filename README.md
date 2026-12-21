@@ -8,7 +8,7 @@ personajes de ejemplo y el hardware están en el libro, que necesitas para jugar
 > The Topps Company, Inc. Catalyst Game Labs es marca de InMediaRes Productions, LLC.
 > Este proyecto no está afiliado ni respaldado por ellas y no incluye textos ni tablas del libro.
 
-## Qué incluye (v0.2.0)
+## Qué incluye (v0.3.0)
 
 - **Personajes y PNJ**: atributos (FUE, REF, INT, VOL, CAR, EDG), habilidades con su atributo,
   rasgos, módulos de vida, Cues, inventario, armas personales y armadura.
@@ -28,6 +28,14 @@ personajes de ejemplo y el hardware están en el libro, que necesitas para jugar
   Point), transferencia de daño, críticos, explosiones de munición, daño al piloto y CON.
 - **Ataques físicos** (puñetazo, patada, hacha, empujón, carga, muerte desde arriba, embestida).
 - **Fin de narración**: disipar calor, apagado y reinicio, explosión de munición por calor.
+- **Importador .mtf**: convierte 'Mechs de MegaMek a Hardware de Destiny con las reglas de
+  conversión del libro (movimiento, disipación, Armadura y Estructura, arma principal y grupos de
+  armas con daño, misiles, calor y perfil de alcance). Guarda también la ficha de Total Warfare.
+- **Modo Total Warfare / Alpha Strike** (Tabletop Integration): Gunnery, Pilotaje y Skill AS
+  calculados del personaje, Plot Points de TW, daño al piloto y Consciencia, Special Pilot
+  Abilities con presupuesto de CP, Battle XP, acciones post-batalla, Fama, medallas y vuelta a
+  Destiny (XP y daño). En la unidad: ficha de TW editable y tiradas de ataque (con modificadores
+  y SPAs), impactos en racimo, localización, críticos, Pilotaje, calor y disipación.
 - Español e inglés.
 
 ## Cómo se juega en Foundry
@@ -40,6 +48,20 @@ personajes de ejemplo y el hardware están en el libro, que necesitas para jugar
    por las casillas entre tokens (puedes cambiarlo). En la tarjeta del chat aparecen el resultado,
    los botones de Edge y el botón para aplicar el daño.
 4. Al terminar la narración de una unidad pulsa **Fin de narración** para enfriar y resolver el calor.
+
+### Importar 'Mechs (.mtf)
+
+En la pestaña de Actores pulsa **Importar .mtf** y elige uno o varios archivos `.mtf` de MegaMek
+(carpeta `data/mekfiles` de MegaMek o mm-data). Revisa el resultado con el libro: el daño y el calor
+siguen las fórmulas de conversión; los perfiles de alcance y el arma principal son una propuesta.
+
+### Batallas con Total Warfare
+
+En la pestaña **Total Warfare** del personaje están sus valores de TW/AS, las SPAs, el daño al
+piloto y lo de después de la batalla. Empieza la batalla con el botón **Empezar batalla TW** de la pestaña de Actores
+(da los Plot Points de TW). La pestaña **Total Warfare** de la unidad tiene su ficha de TW y las
+tiradas. No es un motor completo de Total Warfare: el tablero, el movimiento y la línea de visión
+se llevan como siempre.
 
 ## Instalar
 
@@ -62,3 +84,7 @@ Cambia `version` en `system.json` y súbelo a `main`. La acción de GitHub crea 
 ## Licencia
 
 Código bajo GPL-3.0-or-later (ver `LICENSE`).
+
+`data/equipment.json` procede del catálogo de equipo de MegaMek (vía MekBay) y se distribuye bajo
+CC BY-NC-SA 4.0: uso no comercial, con atribución a MegaMek. Los resúmenes de las SPAs están
+escritos con palabras propias y remiten a las páginas del libro.
