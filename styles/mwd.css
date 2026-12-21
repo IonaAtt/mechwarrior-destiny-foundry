@@ -17,10 +17,11 @@
 .mwd-name { font-size: 1.5rem; font-weight: bold; height: auto; }
 .mwd-header-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
 .mwd-header-grid label, .mwd-form-grid label, .mwd-tags, .mwd-wide { display: flex; flex-direction: column; font-size: 0.75rem; color: var(--mwd-dim); gap: 0.1rem; }
+.mwd-header-grid input, .mwd-header-grid select, .mwd-form-grid input:not([type="checkbox"]), .mwd-form-grid select, .mwd-pool select { width: 100%; min-width: 0; box-sizing: border-box; }
 .mwd-form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.5rem; margin: 0.4rem 0; }
 .mwd-form-grid input[type="checkbox"] { align-self: flex-start; }
 .mwd-wide { margin: 0.4rem 0; }
-.mwd-pools { display: flex; flex-direction: column; gap: 0.4rem; min-width: 150px; }
+.mwd-pools { display: flex; flex-direction: column; gap: 0.4rem; width: 170px; flex: 0 0 auto; }
 .mwd-pool { border: 1px solid var(--mwd-line); border-radius: 4px; padding: 0.3rem 0.4rem; text-align: center; display: flex; flex-direction: column; gap: 0.2rem; }
 .mwd-pool-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mwd-dim); }
 .mwd-pool-row { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 1.1rem; }
