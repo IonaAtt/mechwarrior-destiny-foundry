@@ -1,75 +1,117 @@
-import { BT } from "../config.mjs";
+import { MWD } from "../config.mjs";
 
 const fields = foundry.data.fields;
 
-/** Fields every piece of 'Mech equipment shares. */
-function mountedFields() {
-  return {
-    equipId: new fields.StringField({ required: true, blank: true, initial: "" }),
-    location: new fields.StringField({ required: true, blank: true, initial: "" }),
-    // A weapon split across two locations (e.g. right torso + center torso).
-    splitLocation: new fields.StringField({ required: true, blank: true, initial: "" }),
-    rear: new fields.BooleanField({ initial: false }),
-    omnipod: new fields.BooleanField({ initial: false }),
-    slots: new fields.NumberField({ required: true, integer: true, min: 0, initial: 1 }),
-    tonnage: new fields.NumberField({ required: true, min: 0, initial: 0 }),
-    techBase: new fields.StringField({ required: true, blank: true, initial: "" }),
-    destroyed: new fields.BooleanField({ initial: false }),
-    flags: new fields.ArrayField(new fields.StringField()),
-    description: new fields.HTMLField({ required: true, blank: true })
-  };
+const int = (initial = 0, options = {}) =>
+  new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial, ...options });
+const html = () => new fields.HTMLField({ required: true, blank: true, initial: "" });
+/** A range modifier: 0 is "OK", a number is a modifier, null means "can't reach". */
+const range = (initial = 0) =>
+  new fields.NumberField({ required: true, nullable: true, integer: true, min: -6, max: 6, initial });
+
+export class SkillData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      key: new fields.StringField({ required: true, initial: "knowledge", choices: Object.keys(MWD.skills) }),
+      attribute: new fields.StringField({ required: true, initial: "int", choices: Object.keys(MWD.attributes) }),
+      rating: int(1, { max: 12 }),
+      specialty: new fields.StringField({ required: true, blank: true, initial: "" }),
+      description: html()
+    };
+  }
 }
 
-const int = (initial = 0) => new fields.NumberField({ required: true, integer: true, min: 0, initial });
+export class TraitData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      positive: new fields.BooleanField({ initial: true }),
+      description: html()
+    };
+  }
+}
 
-/** A weapon mounted on a 'Mech. */
+/** Personal weapon (Personal Combat). */
 export class WeaponData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      ...mountedFields(),
-      heat: int(0),
-      damageType: new fields.StringField({ required: true, initial: "direct", choices: BT.damageTypes }),
-      // Damage per hit, or per missile for cluster weapons.
-      damage: int(0),
-      damageLabel: new fields.StringField({ required: true, blank: true, initial: "" }),
-      rackSize: int(0),
-      ammoType: new fields.StringField({ required: true, blank: true, initial: "NA" }),
-      toHitModifier: new fields.NumberField({ required: true, integer: true, initial: 0 }),
-      range: new fields.SchemaField({
-        minimum: int(0),
-        short: int(0),
-        medium: int(0),
-        long: int(0),
-        extreme: int(0)
-      })
+      damage: int(2, { max: 50 }),
+      fatigue: new fields.BooleanField({ initial: false }),
+      type: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(MWD.weaponTypes)] }),
+      skill: new fields.StringField({ required: true, initial: "smallArms", choices: Object.keys(MWD.skills) }),
+      ranges: new fields.SchemaField({ close: range(0), near: range(0), far: range(null) }),
+      // Extra damage against targets with no Armor left, from the weapon's notes.
+      unarmoredBonus: int(0, { max: 20 }),
+      effects: new fields.StringField({ required: true, blank: true, initial: "" }),
+      description: html()
     };
   }
 
-  get usesAmmo() {
-    return this.ammoType && this.ammoType !== "NA";
+  get isMelee() {
+    return this.skill === "meleeCombat";
   }
 }
 
-/** One ton (one slot) of ammunition. */
-export class AmmoData extends foundry.abstract.TypeDataModel {
+export class ArmorData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      ...mountedFields(),
-      ammoType: new fields.StringField({ required: true, blank: true, initial: "" }),
-      rackSize: int(0),
-      damagePerShot: int(0),
-      shots: new fields.SchemaField({ value: int(0), max: int(0) }),
-      explosive: new fields.BooleanField({ initial: true })
+      pips: new fields.SchemaField({ value: int(3, { max: 50 }), max: int(3, { max: 50 }) }),
+      reduction: new fields.SchemaField({
+        type: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(MWD.weaponTypes)] }),
+        amount: int(0, { max: 10 })
+      }),
+      equipped: new fields.BooleanField({ initial: true }),
+      description: html()
     };
   }
 }
 
-/** Any other equipment: CASE, ECM, Artemis, MASC, physical weapons... */
-export class EquipmentData extends foundry.abstract.TypeDataModel {
+/** Inventory item: no stats, a seed for Narrations. */
+export class GearData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      ...mountedFields(),
-      toHitModifier: new fields.NumberField({ required: true, integer: true, initial: 0 })
+      quantity: int(1, { max: 9999 }),
+      description: html()
     };
+  }
+}
+
+/** Primary Weapon or Weapon Group of a piece of Hardware. */
+export class WeaponGroupData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      primary: new fields.BooleanField({ initial: false }),
+      damage: int(2, { max: 99 }),
+      // One Missile die per "M" in the damage code.
+      missiles: int(0, { max: 12 }),
+      maxDamage: new fields.NumberField({ required: true, nullable: true, integer: true, min: 0, initial: null }),
+      // Heat tokens given to the target (each "H" in the damage code: flamers).
+      targetHeat: int(0, { max: 12 }),
+      // Inferno SRMs: Missile dice become Heat tokens, no damage.
+      inferno: new fields.BooleanField({ initial: false }),
+      types: new fields.StringField({ required: true, blank: true, initial: "E" }),
+      heat: int(1, { max: 12 }),
+      locations: new fields.ArrayField(new fields.StringField({ required: true })),
+      ranges: new fields.SchemaField({
+        pointblank: range(0),
+        short: range(0),
+        medium: range(0),
+        long: range(null)
+      }),
+      // Bomb, artillery or similar: no line of fire at personal targets etc. (text only).
+      notes: new fields.StringField({ required: true, blank: true, initial: "" }),
+      destroyed: new fields.BooleanField({ initial: false })
+    };
+  }
+
+  /** Damage code as printed: "8+MM", "2H", "4". */
+  get damageLabel() {
+    let label = this.damage ? String(this.damage) : "";
+    if (this.missiles) label += `${label ? "+" : ""}${"M".repeat(this.missiles)}`;
+    if (this.targetHeat) label += "H".repeat(this.targetHeat);
+    return label || "0";
+  }
+
+  get heatLabel() {
+    return this.heat ? "H".repeat(this.heat) : "—";
   }
 }

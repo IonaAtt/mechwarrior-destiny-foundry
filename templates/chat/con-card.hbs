@@ -1,0 +1,11 @@
+<div class="mwd-card mwd-card-con">
+  <header class="mwd-card-head"><h3>{{localize "MWD.Con.Title"}}</h3><div class="mwd-card-sub">{{name}}</div></header>
+  <div class="mwd-dice-row">{{#each dice}}<span class="mwd-die">{{this}}</span>{{/each}}</div>
+  <div class="mwd-total">{{total}} / {{target}}</div>
+  <div class="mwd-result {{#if success}}success{{else}}failure{{/if}}">
+    {{#if success}}{{localize "MWD.Con.Awake"}}{{else}}{{localize "MWD.Con.Out"}}{{/if}}
+  </div>
+  {{#unless success}}
+  <button type="button" data-mwd-action="fight"><i class="fa-solid fa-hand-fist"></i> {{localize "MWD.Con.Fight"}} (+{{wil}})</button>
+  {{/unless}}
+</div>

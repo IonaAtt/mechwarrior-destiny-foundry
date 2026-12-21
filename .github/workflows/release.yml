@@ -42,7 +42,7 @@ jobs:
         run: |
           jq --arg url "https://github.com/$REPO" \
              --arg manifest "https://github.com/$REPO/releases/latest/download/system.json" \
-             --arg download "https://github.com/$REPO/releases/download/$TAG/battletech-unofficial.zip" \
+             --arg download "https://github.com/$REPO/releases/download/$TAG/mechwarrior-destiny-unofficial.zip" \
              '.url=$url | .manifest=$manifest | .download=$download' \
              system.json > system.tmp && mv system.tmp system.json
           cat system.json
@@ -50,9 +50,9 @@ jobs:
       - name: Build zip
         if: steps.version.outputs.exists == 'false'
         run: |
-          mkdir -p build/battletech-unofficial
-          cp -r system.json module templates styles lang data LICENSE README.md build/battletech-unofficial/
-          cd build && zip -r ../battletech-unofficial.zip battletech-unofficial
+          mkdir -p build/mechwarrior-destiny-unofficial
+          cp -r system.json module templates styles lang LICENSE README.md build/mechwarrior-destiny-unofficial/
+          cd build && zip -r ../mechwarrior-destiny-unofficial.zip mechwarrior-destiny-unofficial
 
       - name: Publish the release
         if: steps.version.outputs.exists == 'false'
@@ -60,6 +60,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          gh release create "$TAG" battletech-unofficial.zip system.json \
+          gh release create "$TAG" mechwarrior-destiny-unofficial.zip system.json \
             --target "$GITHUB_SHA" --title "$TAG" \
             --notes "Manifest URL: https://github.com/${{ github.repository }}/releases/latest/download/system.json"

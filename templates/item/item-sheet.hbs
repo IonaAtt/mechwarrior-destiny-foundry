@@ -1,20 +1,81 @@
-<div class="bt-item-sheet">
-  <header class="bt-header">
-    <img class="profile" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}" width="48" height="48">
-    <input class="bt-name" type="text" name="name" value="{{item.name}}">
+<div class="mwd-sheet mwd-item-sheet">
+  <header class="mwd-header">
+    <img class="mwd-portrait small" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+    <div class="mwd-header-main">
+      <input class="mwd-name" type="text" name="name" value="{{item.name}}">
+      <div class="mwd-dim">{{localize (concat "TYPES.Item." item.type)}}</div>
+    </div>
   </header>
-  <div class="bt-row"><span>{{localize "BT.Sheet.Loc"}}</span><span class="bt-value">{{locationLabel}}{{#if system.rear}} (R){{/if}}</span></div>
-  <div class="bt-row"><span>{{localize "BT.Sheet.Slots"}}</span><span class="bt-value">{{system.slots}}</span></div>
-  <div class="bt-row"><span>{{localize "BT.Sheet.Tonnage"}}</span><span class="bt-value">{{system.tonnage}}</span></div>
-  {{#if (eq item.type "weapon")}}
-  <div class="bt-row"><span>{{localize "BT.Sheet.Heat"}}</span><input type="number" name="system.heat" value="{{system.heat}}"></div>
-  <div class="bt-row"><span>{{localize "BT.Sheet.Damage"}}</span><span class="bt-value">{{system.damageLabel}}</span></div>
-  <div class="bt-row"><span>{{localize "BT.Sheet.Range"}}</span>
-    <span class="bt-value">{{system.range.minimum}} / {{system.range.short}} / {{system.range.medium}} / {{system.range.long}}</span></div>
+
+  <div class="mwd-form-grid">
+    {{#if isType.skill}}
+      <label>{{localize "MWD.Sheet.Skill"}}<select name="system.key">{{selectOptions skillOptions selected=system.key}}</select></label>
+      <label>{{localize "MWD.Sheet.Attribute"}}<select name="system.attribute">{{selectOptions attributeOptions selected=system.attribute}}</select></label>
+      <label>{{localize "MWD.Sheet.Rating"}}<input type="number" name="system.rating" value="{{system.rating}}" min="0" max="12"></label>
+      {{#if showSpecialty}}<label>{{localize "MWD.Sheet.Specialty"}}<select name="system.specialty">{{selectOptions specialtyOptions selected=system.specialty}}</select></label>
+      {{else}}<label>{{localize "MWD.Sheet.Specialty"}}<input type="text" name="system.specialty" value="{{system.specialty}}"></label>{{/if}}
+    {{/if}}
+
+    {{#if isType.trait}}
+      <label>{{localize "MWD.Sheet.PositiveTrait"}}<input type="checkbox" name="system.positive" {{checked system.positive}}></label>
+    {{/if}}
+
+    {{#if isType.weapon}}
+      <label>{{localize "MWD.Sheet.Damage"}}<input type="number" name="system.damage" value="{{system.damage}}" min="0"></label>
+      <label>{{localize "MWD.Sheet.Fatigue"}}<input type="checkbox" name="system.fatigue" {{checked system.fatigue}}></label>
+      <label>{{localize "MWD.Sheet.WeaponType"}}<select name="system.type">{{selectOptions typeOptions selected=system.type}}</select></label>
+      <label>{{localize "MWD.Sheet.Skill"}}<select name="system.skill">{{selectOptions skillOptions selected=system.skill}}</select></label>
+      <label>{{localize "MWD.Sheet.UnarmoredBonus"}}<input type="number" name="system.unarmoredBonus" value="{{system.unarmoredBonus}}" min="0"></label>
+    {{/if}}
+
+    {{#if isType.armor}}
+      <label>{{localize "MWD.Sheet.ArmorPips"}}<input type="number" name="system.pips.max" value="{{system.pips.max}}" min="0"></label>
+      <label>{{localize "MWD.Sheet.ArmorLeft"}}<input type="number" name="system.pips.value" value="{{system.pips.value}}" min="0"></label>
+      <label>{{localize "MWD.Sheet.ReductionType"}}<select name="system.reduction.type">{{selectOptions typeOptions selected=system.reduction.type}}</select></label>
+      <label>{{localize "MWD.Sheet.ReductionAmount"}}<input type="number" name="system.reduction.amount" value="{{system.reduction.amount}}" min="0"></label>
+      <label>{{localize "MWD.Sheet.Equipped"}}<input type="checkbox" name="system.equipped" {{checked system.equipped}}></label>
+    {{/if}}
+
+    {{#if isType.gear}}
+      <label>{{localize "MWD.Sheet.Quantity"}}<input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></label>
+    {{/if}}
+
+    {{#if isType.weaponGroup}}
+      <label>{{localize "MWD.Hw.Primary"}}<input type="checkbox" name="system.primary" {{checked system.primary}}></label>
+      <label>{{localize "MWD.Hw.BaseDamage"}}<input type="number" name="system.damage" value="{{system.damage}}" min="0"></label>
+      <label>{{localize "MWD.Hw.MissileDice"}}<input type="number" name="system.missiles" value="{{system.missiles}}" min="0"></label>
+      <label>{{localize "MWD.Hw.MaxDamage"}}<input type="number" name="system.maxDamage" value="{{system.maxDamage}}" min="0"></label>
+      <label>{{localize "MWD.Hw.TargetHeat"}}<input type="number" name="system.targetHeat" value="{{system.targetHeat}}" min="0"></label>
+      <label>{{localize "MWD.Hw.Inferno"}}<input type="checkbox" name="system.inferno" {{checked system.inferno}}></label>
+      <label>{{localize "MWD.Hw.Types"}}<input type="text" name="system.types" value="{{system.types}}" placeholder="E, B, M"></label>
+      <label>{{localize "MWD.Hw.HeatGenerated"}}<input type="number" name="system.heat" value="{{system.heat}}" min="0"></label>
+      <label>{{localize "MWD.Hw.Destroyed"}}<input type="checkbox" name="system.destroyed" {{checked system.destroyed}}></label>
+    {{/if}}
+  </div>
+
+  {{#if hasRanges}}
+  <h3 class="mwd-section">{{localize "MWD.Roll.Range"}}</h3>
+  <div class="mwd-form-grid">
+    {{#each ranges}}
+    <label>{{label}}<select name="system.ranges.{{key}}">{{selectOptions ../rangeOptions selected=value}}</select></label>
+    {{/each}}
+  </div>
   {{/if}}
-  {{#if (eq item.type "ammo")}}
-  <div class="bt-row"><span>{{localize "BT.Sheet.Shots"}}</span>
-    <span><input type="number" name="system.shots.value" value="{{system.shots.value}}" min="0"> / {{system.shots.max}}</span></div>
+
+  {{#if isType.weaponGroup}}
+  <h3 class="mwd-section">{{localize "MWD.Hw.Loc"}}</h3>
+  <div class="mwd-checks">
+    {{#each locations}}<label><input type="checkbox" name="locFlags.{{key}}" {{checked checked}}> {{label}}</label>{{/each}}
+  </div>
+  <label class="mwd-wide">{{localize "MWD.Hw.Notes"}}<input type="text" name="system.notes" value="{{system.notes}}"></label>
   {{/if}}
-  <div class="bt-row"><span>{{localize "BT.Sheet.Destroyed"}}</span><input type="checkbox" name="system.destroyed" {{checked system.destroyed}}></div>
+
+  {{#if isType.weapon}}
+  <label class="mwd-wide">{{localize "MWD.Sheet.Effects"}}<input type="text" name="system.effects" value="{{system.effects}}"></label>
+  {{/if}}
+
+  {{#unless isType.weaponGroup}}
+  <h3 class="mwd-section">{{localize "MWD.Sheet.Description"}}</h3>
+  {{formInput fields.description enriched=enrichedDescription value=system.description name="system.description" toggled=true}}
+  {{/unless}}
 </div>

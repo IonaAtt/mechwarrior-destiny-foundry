@@ -1,0 +1,66 @@
+<div class="mwd-card mwd-card-{{card.kind}}">
+  <header class="mwd-card-head">
+    <h3>{{card.title}}</h3>
+    {{#if card.subtitle}}<div class="mwd-card-sub">{{card.subtitle}}</div>{{/if}}
+  </header>
+
+  <div class="mwd-sides">
+    <section class="mwd-side">
+      <div class="mwd-side-name">{{a.name}}</div>
+      <div class="mwd-dice-row">{{#each a.dice}}<span class="mwd-die">{{this}}</span>{{/each}}<span class="mwd-bonus">{{a.bonusLabel}}</span></div>
+      <div class="mwd-total">{{a.total}}</div>
+      <ul class="mwd-parts">{{#each a.parts}}<li>{{label}} <b>{{valueLabel}}</b></li>{{/each}}</ul>
+      {{#if edgeA}}
+      <div class="mwd-edge">
+        <button type="button" data-mwd-action="edge" data-side="a" data-mode="self"><i class="fa-solid fa-dice"></i> {{localize "MWD.Edge.Own"}}</button>
+        {{#if b}}<button type="button" data-mwd-action="edge" data-side="a" data-mode="other"><i class="fa-solid fa-rotate"></i> {{localize "MWD.Edge.Other"}}</button>{{/if}}
+      </div>
+      {{/if}}
+    </section>
+
+    {{#if b}}
+    <div class="mwd-vs">{{localize "MWD.Chat.Vs"}}</div>
+    <section class="mwd-side">
+      <div class="mwd-side-name">{{b.name}}</div>
+      <div class="mwd-dice-row">{{#each b.dice}}<span class="mwd-die">{{this}}</span>{{/each}}{{#if b.bonus}}<span class="mwd-bonus">{{b.bonusLabel}}</span>{{/if}}</div>
+      <div class="mwd-total">{{b.total}}</div>
+      <ul class="mwd-parts">{{#each b.parts}}<li>{{label}} <b>{{valueLabel}}</b></li>{{/each}}</ul>
+      {{#if edgeB}}
+      <div class="mwd-edge">
+        <button type="button" data-mwd-action="edge" data-side="b" data-mode="self"><i class="fa-solid fa-dice"></i> {{localize "MWD.Edge.Own"}}</button>
+        <button type="button" data-mwd-action="edge" data-side="b" data-mode="other"><i class="fa-solid fa-rotate"></i> {{localize "MWD.Edge.Other"}}</button>
+      </div>
+      {{/if}}
+    </section>
+    {{/if}}
+  </div>
+
+  <div class="mwd-result {{#if result.success}}success{{else}}failure{{/if}}">
+    {{resultLabel}}{{#if reasonLabel}} <span class="mwd-reason">({{reasonLabel}})</span>{{/if}}
+  </div>
+  {{#if card.edgeLog}}<ul class="mwd-edge-log">{{#each card.edgeLog}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+
+  {{#if showDamage}}
+  <div class="mwd-damage">
+    <div class="mwd-damage-sum">{{damage.summary}}</div>
+    {{#if damage.missileDice}}<div class="mwd-hint">{{localize "MWD.Dmg.MissileDice"}}: {{#each damage.missileDice}}<span class="mwd-die small">{{this}}</span>{{/each}}</div>{{/if}}
+    {{#if damage.hits.length}}<ul>{{#each damage.hits}}<li>{{label}}</li>{{/each}}</ul>{{/if}}
+    {{#if damage.selfHits.length}}<div class="mwd-hint">{{localize "MWD.Roll.SelfDamage"}}:</div><ul>{{#each damage.selfHits}}<li>{{label}}</li>{{/each}}</ul>{{/if}}
+    {{#each damage.notes}}<p class="mwd-hint">{{this}}</p>{{/each}}
+    {{#unless damage.noTarget}}
+    {{#if damage.headPending}}
+      <p class="mwd-hint">{{localize "MWD.Dmg.HeadPending"}}</p>
+      <button type="button" data-mwd-action="apply" data-variant="glancing"><i class="fa-solid fa-burst"></i> {{localize "MWD.Dmg.ApplyGlancing"}}</button>
+      <button type="button" data-mwd-action="apply" data-variant="fullHead"><i class="fa-solid fa-skull"></i> {{localize "MWD.Dmg.ApplyFullHead"}}</button>
+    {{else}}
+      <button type="button" data-mwd-action="apply" data-variant="normal"><i class="fa-solid fa-burst"></i> {{localize "MWD.Dmg.Apply"}}</button>
+    {{/if}}
+    {{/unless}}
+  </div>
+  {{/if}}
+  {{#if applied}}<div class="mwd-hint mwd-applied"><i class="fa-solid fa-check"></i> {{localize "MWD.Dmg.Applied"}}</div>{{/if}}
+
+  {{#if card.failAction}}{{#unless result.success}}{{#unless card.failDone}}
+  <button type="button" data-mwd-action="fail"><i class="fa-solid fa-person-falling"></i> {{localize (concat "MWD.Fail." card.failAction)}}</button>
+  {{/unless}}{{/unless}}{{/if}}
+</div>

@@ -1,0 +1,155 @@
+<div class="mwd-sheet">
+  <header class="mwd-header">
+    <img class="mwd-portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="mwd-header-main">
+      <input class="mwd-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'MWD.Sheet.Name'}}">
+      <div class="mwd-header-grid">
+        <label>{{localize "MWD.Hw.Model"}}<input type="text" name="system.model" value="{{system.model}}"></label>
+        <label>{{localize "MWD.Hw.Type"}}<select name="system.hwType">{{selectOptions typeOptions selected=system.hwType}}</select></label>
+        <label>{{localize "MWD.Hw.Weight"}}<select name="system.weightClass">{{selectOptions weightOptions selected=system.weightClass}}</select></label>
+        <label>{{localize "MWD.Hw.Tonnage"}}<input type="number" name="system.tonnage" value="{{system.tonnage}}" min="0"></label>
+      </div>
+      <label class="mwd-tags">{{localize "MWD.Sheet.Tags"}}<input type="text" name="system.tags" value="{{system.tags}}"></label>
+    </div>
+    <div class="mwd-pools">
+      <div class="mwd-pool">
+        <span class="mwd-pool-label">{{localize "MWD.Hw.Pilot"}}</span>
+        {{#if pilot}}<a data-action="openPilot"><img src="{{pilot.img}}" width="28" height="28" alt=""> {{pilot.name}}</a>{{/if}}
+        <select name="system.pilot">{{selectOptions pilotOptions selected=pilotId}}</select>
+        <div class="mwd-dim">{{localize "MWD.Skill.gunnery"}} {{gunneryBonus}} · {{localize "MWD.Skill.piloting"}} {{pilotingBonus}}</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item {{tabs.combat}}" data-action="tab" data-group="primary" data-tab="combat">{{localize "MWD.Tab.Combat"}}</a>
+    <a class="item {{tabs.setup}}" data-action="tab" data-group="primary" data-tab="setup">{{localize "MWD.Tab.Setup"}}</a>
+    <a class="item {{tabs.notes}}" data-action="tab" data-group="primary" data-tab="notes">{{localize "MWD.Tab.Notes"}}</a>
+  </nav>
+
+  <div class="mwd-body">
+  <section class="tab {{tabs.combat}}" data-group="primary" data-tab="combat">
+    <div class="mwd-hw-stats">
+      <div><span>{{localize "MWD.Hw.Movement"}}</span><b>{{system.maxMovement}}</b><span class="mwd-dim">/ {{system.movement}}{{#if system.jumpJets}} (J){{/if}}</span></div>
+      {{#if system.usesHeat}}<div><span>{{localize "MWD.Hw.Dissipation"}}</span><b>{{system.heatDissipation}}</b></div>{{/if}}
+      <div><span>{{localize "MWD.Hw.HardwarePoints"}}</span><b>{{system.hardwarePoints}}</b></div>
+      {{#if isPersonal}}<div><span>{{localize "MWD.Hw.Durability"}}</span>
+        <span class="mwd-pips">{{#each durability}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="sharedPip" data-kind="durability" data-pip="{{index}}"></a>{{/each}}</span></div>{{/if}}
+    </div>
+
+    {{#if system.usesHeat}}
+    <div class="mwd-heat">
+      <span class="mwd-heat-title">{{localize "MWD.Hw.Heat"}} <b>{{system.heat.value}}</b></span>
+      {{#each heat}}<a class="mwd-heat-step heat-{{key}} {{#if on}}on{{/if}}" data-action="heatPip" data-index="{{index}}" title="{{label}}">{{index}}{{#if @last}}+{{/if}}</a>{{/each}}
+    </div>
+    {{/if}}
+
+    <div class="mwd-actions">
+      {{#if system.jumpJets}}<button type="button" data-action="jump"><i class="fa-solid fa-jet-fighter-up"></i> {{localize "MWD.Hw.Jump"}}</button>{{/if}}
+      <button type="button" data-action="physical"><i class="fa-solid fa-hand-fist"></i> {{localize "MWD.Roll.Physical"}}</button>
+      <button type="button" data-action="crewTest" data-skill="piloting"><i class="fa-solid fa-dice-d6"></i> {{localize "MWD.Hw.PilotingTest"}}</button>
+      {{#if isMech}}
+      <button type="button" data-action="standUp"><i class="fa-solid fa-person-arrow-up-from-line"></i> {{localize "MWD.Hw.StandUp"}}</button>
+      <button type="button" data-action="fall"><i class="fa-solid fa-person-falling"></i> {{localize "MWD.Hw.Fall"}}</button>
+      {{/if}}
+      <button type="button" data-action="eject"><i class="fa-solid fa-parachute-box"></i> {{localize "MWD.Hw.Eject"}}</button>
+      <button type="button" class="mwd-primary" data-action="endNarration"><i class="fa-solid fa-hourglass-end"></i> {{localize "MWD.Hw.EndNarration"}}</button>
+    </div>
+
+    <div class="mwd-status">
+      {{#each statusList}}<a class="mwd-flag {{#if on}}on{{/if}}" data-action="toggleStatus" data-status="{{key}}">{{label}}</a>{{/each}}
+      {{#each crits}}<span class="mwd-flag on">{{label}}: {{value}}</span>{{/each}}
+    </div>
+
+    <div class="mwd-diagram mwd-diagram-{{type}}">
+      {{#each locations}}
+      <div class="mwd-loc loc-{{key}} {{#if destroyed}}destroyed{{/if}}">
+        <div class="mwd-loc-title">{{label}} <span class="mwd-dim">({{hitsLabel}})</span></div>
+        <div class="mwd-pips">{{#each armor}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="locPip" data-index="{{../index}}" data-kind="armor" data-pip="{{index}}"></a>{{/each}}</div>
+        {{#if structure.length}}<div class="mwd-pips structure">{{#each structure}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="locPip" data-index="{{../index}}" data-kind="structure" data-pip="{{index}}"></a>{{/each}}</div>{{/if}}
+      </div>
+      {{/each}}
+      {{#if isAero}}
+      <div class="mwd-loc loc-shared">
+        <div class="mwd-loc-title">{{localize "MWD.Hw.Structure"}}</div>
+        <div class="mwd-pips structure">{{#each sharedStructure}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="sharedPip" data-kind="structure" data-pip="{{index}}"></a>{{/each}}</div>
+      </div>
+      {{/if}}
+    </div>
+    <div class="mwd-legend"><span class="mwd-pip hex on"></span> {{localize "MWD.Hw.Armor"}} <span class="mwd-pip hex on structure"></span> {{localize "MWD.Hw.Structure"}} · * {{localize "MWD.Hw.CritOn8"}}{{#if isMech}} · {{localize "MWD.Hw.HeadNeedsPlot"}}{{/if}}</div>
+
+    <h3 class="mwd-section">{{localize "MWD.Hw.Weapons"}}
+      <span class="mwd-controls"><a data-action="createGroup"><i class="fa-solid fa-plus"></i></a></span>
+    </h3>
+    <table class="mwd-table">
+      <thead><tr>
+        <th></th><th>{{localize "MWD.Sheet.Damage"}}</th><th>{{localize "MWD.Hw.TypeShort"}}</th><th>{{localize "MWD.Hw.Heat"}}</th><th>{{localize "MWD.Hw.Loc"}}</th>
+        <th>{{localize "MWD.Range.pointblankShort"}}</th><th>{{localize "MWD.Range.shortShort"}}</th><th>{{localize "MWD.Range.mediumShort"}}</th><th>{{localize "MWD.Range.longShort"}}</th><th></th>
+      </tr></thead>
+      <tbody>
+      {{#each groups}}
+      <tr data-item-id="{{id}}" class="{{#if destroyed}}destroyed{{/if}}">
+        <td><a class="mwd-roll" data-action="fire"><i class="fa-solid fa-crosshairs"></i> {{#if primary}}<b>{{localize "MWD.Hw.Primary"}}:</b> {{/if}}{{name}}</a>{{#if notes}}<div class="mwd-dim">{{notes}}</div>{{/if}}</td>
+        <td>{{damage}}{{#if max}} <span class="mwd-dim">({{localize "MWD.Sheet.Max"}} {{max}})</span>{{/if}}</td>
+        <td>{{types}}</td><td>{{heat}}</td><td>{{loc}}</td>
+        {{#each ranges}}<td>{{this}}</td>{{/each}}
+        <td class="mwd-row-controls">
+          <a data-action="toggleGroup" title="{{localize 'MWD.Hw.ToggleDestroyed'}}"><i class="fa-solid fa-heart-crack"></i></a>
+          <a data-action="editItem"><i class="fa-solid fa-pen"></i></a>
+          <a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a>
+        </td>
+      </tr>
+      {{else}}<tr><td colspan="10" class="mwd-empty">{{localize "MWD.Hw.NoWeapons"}}</td></tr>{{/each}}
+      </tbody>
+    </table>
+    {{#if system.equipment}}<p><b>{{localize "MWD.Hw.Equipment"}}:</b> {{system.equipment}}</p>{{/if}}
+  </section>
+
+  <section class="tab {{tabs.setup}}" data-group="primary" data-tab="setup">
+    <div class="mwd-form-grid">
+      <label>{{localize "MWD.Hw.Movement"}}<input type="number" name="system.movement" value="{{system.movement}}" min="0"></label>
+      <label>{{localize "MWD.Hw.Dissipation"}}<input type="number" name="system.heatDissipation" value="{{system.heatDissipation}}" min="0"></label>
+      <label>{{localize "MWD.Hw.HardwarePoints"}}<input type="number" name="system.hardwarePoints" value="{{system.hardwarePoints}}" min="0"></label>
+      <label>{{localize "MWD.Hw.JumpJets"}}<input type="checkbox" name="system.jumpJets" {{checked system.jumpJets}}></label>
+      {{#if isMech}}<label>{{localize "MWD.Hw.Melee"}}<select name="system.melee">{{selectOptions meleeOptions selected=system.melee}}</select></label>{{/if}}
+      {{#if isVehicle}}<label>{{localize "MWD.Hw.VTOL"}}<input type="checkbox" name="system.vtol" {{checked system.vtol}}></label>{{/if}}
+      {{#if isAero}}<label>{{localize "MWD.Hw.Structure"}}<input type="number" name="system.structure.max" value="{{system.structure.max}}" min="0"></label>{{/if}}
+      {{#if isPersonal}}<label>{{localize "MWD.Hw.Durability"}}<input type="number" name="system.durability.max" value="{{system.durability.max}}" min="0"></label>{{/if}}
+    </div>
+    <label class="mwd-wide">{{localize "MWD.Hw.Equipment"}}<input type="text" name="system.equipment" value="{{system.equipment}}"></label>
+
+    <h3 class="mwd-section">{{localize "MWD.Hw.Locations"}}
+      <span class="mwd-controls"><a data-action="resetLocations" title="{{localize 'MWD.Hw.ResetLocations'}}"><i class="fa-solid fa-rotate-left"></i></a></span>
+    </h3>
+    <table class="mwd-table">
+      <thead><tr><th></th><th>{{localize "MWD.Hw.HitNumbers"}}</th><th>{{localize "MWD.Hw.CritNumbers"}}</th><th>{{localize "MWD.Hw.Armor"}}</th>{{#unless isAero}}<th>{{localize "MWD.Hw.Structure"}}</th>{{/unless}}<th>{{localize "MWD.Hw.Ammo"}}</th></tr></thead>
+      <tbody>
+      {{#each locations}}
+      <tr>
+        <td>{{label}}</td>
+        <td><input type="text" name="system.locations.{{index}}.hitsText" value="{{hits}}"></td>
+        <td><input type="text" name="system.locations.{{index}}.critText" value="{{critOn}}"></td>
+        <td><input type="number" name="system.locations.{{index}}.armor.max" value="{{armorMax}}" min="0"></td>
+        {{#unless ../isAero}}<td><input type="number" name="system.locations.{{index}}.structure.max" value="{{structureMax}}" min="0"></td>{{/unless}}
+        <td><input type="checkbox" name="ammoFlags.{{key}}" {{checked ammo}}></td>
+      </tr>
+      {{/each}}
+      </tbody>
+    </table>
+    <p class="mwd-hint">{{localize "MWD.Hw.SetupHint"}}</p>
+    <button type="button" data-action="repair"><i class="fa-solid fa-screwdriver-wrench"></i> {{localize "MWD.Hw.Repair"}}</button>
+
+    <h3 class="mwd-section">{{localize "MWD.Hw.Crew"}}</h3>
+    <p class="mwd-hint">{{localize "MWD.Hw.CrewHint"}}</p>
+    <div class="mwd-form-grid">
+      <label>{{localize "MWD.Hw.CrewGunnery"}}<input type="number" name="system.crew.gunnery" value="{{system.crew.gunnery}}" min="0"></label>
+      <label>{{localize "MWD.Hw.CrewPiloting"}}<input type="number" name="system.crew.piloting" value="{{system.crew.piloting}}" min="0"></label>
+      <label>{{localize "MWD.Hw.CrewRfl"}}<input type="number" name="system.crew.rfl" value="{{system.crew.rfl}}" min="0"></label>
+    </div>
+  </section>
+
+  <section class="tab {{tabs.notes}}" data-group="primary" data-tab="notes">
+    {{formInput fields.notes enriched=enrichedNotes value=system.notes name="system.notes" toggled=true}}
+  </section>
+  </div>
+</div>

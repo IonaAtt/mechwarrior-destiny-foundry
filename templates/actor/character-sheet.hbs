@@ -1,0 +1,224 @@
+<div class="mwd-sheet">
+  <header class="mwd-header">
+    <img class="mwd-portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="mwd-header-main">
+      <input class="mwd-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'MWD.Sheet.Name'}}">
+      <div class="mwd-header-grid">
+        <label>{{localize "MWD.Sheet.Faction"}}<input type="text" name="system.details.faction" value="{{system.details.faction}}"></label>
+        <label>{{localize "MWD.Sheet.Rank"}}<input type="text" name="system.details.rank" value="{{system.details.rank}}"></label>
+        {{#unless isNpc}}
+        <label>{{localize "MWD.Sheet.Experience"}}<select name="system.details.experience">{{selectOptions experienceOptions selected=system.details.experience}}</select></label>
+        <label>{{localize "MWD.Sheet.XP"}}<input type="number" name="system.details.xp" value="{{system.details.xp}}" min="0"></label>
+        {{/unless}}
+      </div>
+      <label class="mwd-tags">{{localize "MWD.Sheet.Tags"}}<input type="text" name="system.details.tags" value="{{system.details.tags}}"></label>
+    </div>
+    <div class="mwd-pools">
+      {{#unless isNpc}}
+      <div class="mwd-pool">
+        <span class="mwd-pool-label">{{localize "MWD.Sheet.PlotPoints"}}</span>
+        <div class="mwd-pool-row">
+          <button type="button" data-action="changeValue" data-path="system.plotPoints.value" data-delta="-1">−</button>
+          <b>{{system.plotPoints.value}}</b>
+          <button type="button" data-action="changeValue" data-path="system.plotPoints.value" data-delta="1">+</button>
+        </div>
+        <button type="button" class="mwd-small" data-action="spendPlot"><i class="fa-solid fa-masks-theater"></i> {{localize "MWD.Plot.Spend"}}</button>
+      </div>
+      {{/unless}}
+      <div class="mwd-pool">
+        <span class="mwd-pool-label">{{localize "MWD.Sheet.EdgeLeft"}}</span>
+        <div class="mwd-pool-row">
+          <button type="button" data-action="changeValue" data-path="system.edge.value" data-delta="-1">−</button>
+          <b>{{system.edge.value}}</b> / {{system.attributes.edg}}
+          <button type="button" data-action="changeValue" data-path="system.edge.value" data-delta="1">+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item {{tabs.main}}" data-action="tab" data-group="primary" data-tab="main">{{localize "MWD.Tab.Main"}}</a>
+    {{#unless isNpc}}<a class="item {{tabs.story}}" data-action="tab" data-group="primary" data-tab="story">{{localize "MWD.Tab.Story"}}</a>{{/unless}}
+    <a class="item {{tabs.notes}}" data-action="tab" data-group="primary" data-tab="notes">{{localize "MWD.Tab.Notes"}}</a>
+  </nav>
+
+  <div class="mwd-body">
+  <section class="tab {{tabs.main}}" data-group="primary" data-tab="main">
+    <div class="mwd-attributes">
+      {{#each attributes}}
+      <div class="mwd-attribute">
+        <a class="mwd-attr-label" data-action="rollAttribute" data-attr="{{key}}" title="{{name}} + {{name}}">{{label}}</a>
+        <input type="number" name="system.attributes.{{key}}" value="{{value}}" min="0" max="12">
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="mwd-columns">
+      <div class="mwd-col">
+        <h3 class="mwd-section">
+          {{localize "MWD.Sheet.Skills"}}
+          <span class="mwd-controls">
+            <a data-action="untrained" title="{{localize 'MWD.Roll.Untrained'}}"><i class="fa-solid fa-dice-two"></i></a>
+            <a data-action="attributeTest" title="{{localize 'MWD.Roll.AttributeTest'}}"><i class="fa-solid fa-dice"></i></a>
+            <a data-action="createItem" data-type="skill" title="{{localize 'MWD.Sheet.Add'}}"><i class="fa-solid fa-plus"></i></a>
+          </span>
+        </h3>
+        <ol class="mwd-list">
+          {{#each skills}}
+          <li class="mwd-row" data-item-id="{{id}}">
+            <a class="mwd-roll" data-action="rollSkill" title="{{localize 'MWD.Roll.Roll'}}"><i class="fa-solid fa-dice-d6"></i> {{name}}{{#if specialty}} ({{specialty}}){{/if}}</a>
+            <span class="mwd-dim">{{rating}}+{{attribute}}</span>
+            <b class="mwd-bonus">{{bonus}}</b>
+            <span class="mwd-row-controls">
+              <a data-action="editItem"><i class="fa-solid fa-pen"></i></a>
+              <a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a>
+            </span>
+          </li>
+          {{else}}<li class="mwd-empty">{{localize "MWD.Sheet.NoSkills"}}</li>{{/each}}
+        </ol>
+
+        <h3 class="mwd-section">
+          {{localize "MWD.Sheet.Weapons"}}
+          <span class="mwd-controls"><a data-action="createItem" data-type="weapon"><i class="fa-solid fa-plus"></i></a></span>
+        </h3>
+        <table class="mwd-table">
+          <thead><tr><th></th><th>{{localize "MWD.Sheet.Damage"}}</th><th>{{localize "MWD.Range.close"}}</th><th>{{localize "MWD.Range.near"}}</th><th>{{localize "MWD.Range.far"}}</th><th></th></tr></thead>
+          <tbody>
+          {{#each weapons}}
+            <tr data-item-id="{{id}}">
+              <td><a class="mwd-roll" data-action="attack"><i class="fa-solid fa-crosshairs"></i> {{name}}{{#if type}} ({{type}}){{/if}}</a>{{#if effects}}<div class="mwd-dim">{{effects}}</div>{{/if}}</td>
+              <td>{{damage}}</td>
+              {{#each ranges}}<td>{{this}}</td>{{/each}}
+              <td class="mwd-row-controls"><a data-action="editItem"><i class="fa-solid fa-pen"></i></a> <a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a></td>
+            </tr>
+          {{/each}}
+          </tbody>
+        </table>
+
+        <h3 class="mwd-section">
+          {{localize "MWD.Sheet.Armor"}}
+          <span class="mwd-controls"><a data-action="createItem" data-type="armor"><i class="fa-solid fa-plus"></i></a></span>
+        </h3>
+        {{#each armor}}
+        <div class="mwd-armor" data-item-id="{{id}}">
+          <a data-action="toggleEquipped" title="{{localize 'MWD.Sheet.Equipped'}}"><i class="fa-{{#if equipped}}solid{{else}}regular{{/if}} fa-square-check"></i></a>
+          <span class="mwd-armor-name">{{name}} {{#if reduction}}<span class="mwd-dim">{{reduction}}</span>{{/if}}</span>
+          <span class="mwd-pips">{{#each pips}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="armorPip" data-index="{{index}}"></a>{{/each}}</span>
+          <span class="mwd-row-controls"><a data-action="editItem"><i class="fa-solid fa-pen"></i></a> <a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a></span>
+        </div>
+        {{/each}}
+      </div>
+
+      <div class="mwd-col">
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Condition"}} <span class="mwd-dim">{{localize "MWD.Mod.Wounds"}} {{wound}}</span></h3>
+        <div class="mwd-monitors">
+          {{#each monitors as |t|}}
+          <div class="mwd-monitor mwd-monitor-{{t.key}}">
+            <div class="mwd-monitor-title">{{t.label}}</div>
+            {{#each t.rows}}
+            <div class="mwd-cm-row">
+              {{#each boxes}}{{#if blocked}}<span class="mwd-pip hex blocked"></span>{{else}}<a class="mwd-pip hex {{#if filled}}on{{/if}}" data-action="conditionPip" data-track="{{t.key}}" data-index="{{index}}"></a>{{/if}}{{/each}}
+              <span class="mwd-cm-label">{{label}}{{#if con}} <span class="mwd-dim">CON {{con}}</span>{{/if}}</span>
+            </div>
+            {{/each}}
+            <div class="mwd-cm-row">
+              <a class="mwd-pip hex {{#if t.staggered.filled}}on{{/if}}" data-action="conditionPip" data-track="{{t.key}}" data-index="{{t.staggered.index}}"></a>
+              <span class="mwd-cm-label">{{localize "MWD.CM.staggered"}}{{#if t.staggeredCon}} <span class="mwd-dim">CON {{t.staggeredCon}}</span>{{/if}}</span>
+            </div>
+            <div class="mwd-cm-row mwd-dim">{{t.endLabel}}{{#if t.overflow}} ({{t.overflow}}){{/if}}</div>
+          </div>
+          {{/each}}
+        </div>
+        <div class="mwd-status">
+          {{#if system.status.unconscious}}<span class="mwd-flag">{{localize "MWD.Status.unconscious"}} <a data-action="clearStatus" data-status="unconscious"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+          {{#if system.status.knockedOut}}<span class="mwd-flag">{{localize "MWD.CM.ko"}} <a data-action="clearStatus" data-status="knockedOut"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+          {{#if system.status.dead}}<span class="mwd-flag">{{localize "MWD.CM.kia"}} <a data-action="clearStatus" data-status="dead"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+        </div>
+
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Traits"}}
+          <span class="mwd-controls">
+            <a data-action="createItem" data-type="trait" data-positive="true" title="{{localize 'MWD.Sheet.PositiveTrait'}}"><i class="fa-solid fa-plus"></i></a>
+            <a data-action="createItem" data-type="trait" data-positive="false" title="{{localize 'MWD.Sheet.NegativeTrait'}}"><i class="fa-solid fa-minus"></i></a>
+          </span>
+        </h3>
+        <ul class="mwd-list">
+          {{#each traits}}
+          <li class="mwd-row" data-item-id="{{id}}">
+            <span class="mwd-trait {{#if positive}}pos{{else}}neg{{/if}}">{{#if positive}}+{{else}}−{{/if}}</span>
+            <a data-action="editItem">{{name}}</a>
+            <span class="mwd-row-controls"><a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a></span>
+          </li>
+          {{/each}}
+        </ul>
+        <details class="mwd-adjust">
+          <summary>{{localize "MWD.Sheet.Automation"}}</summary>
+          <label><input type="checkbox" name="system.adjust.painResistance" {{checked system.adjust.painResistance}}> {{localize "MWD.Adjust.pain"}}</label>
+          <label><input type="checkbox" name="system.adjust.unlucky" {{checked system.adjust.unlucky}}> {{localize "MWD.Adjust.unlucky"}}</label>
+          <label>{{localize "MWD.Adjust.damage"}} <input type="number" name="system.adjust.damage" value="{{system.adjust.damage}}" min="-3" max="3"></label>
+          <label>{{localize "MWD.Adjust.rolls"}} <input type="number" name="system.adjust.rolls" value="{{system.adjust.rolls}}" min="-10" max="10"></label>
+          <label>{{localize "MWD.Adjust.lostPhysical"}} <input type="number" name="system.condition.physical.lost" value="{{system.condition.physical.lost}}" min="0"></label>
+          <label>{{localize "MWD.Adjust.lostFatigue"}} <input type="number" name="system.condition.fatigue.lost" value="{{system.condition.fatigue.lost}}" min="0"></label>
+        </details>
+
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Inventory"}}
+          <span class="mwd-controls"><a data-action="createItem" data-type="gear"><i class="fa-solid fa-plus"></i></a></span>
+        </h3>
+        <ul class="mwd-list">
+          {{#each gear}}
+          <li class="mwd-row" data-item-id="{{id}}"><a data-action="editItem">{{name}}</a>{{#if showQty}} <span class="mwd-dim">×{{quantity}}</span>{{/if}}
+            <span class="mwd-row-controls"><a data-action="deleteItem"><i class="fa-solid fa-trash"></i></a></span></li>
+          {{/each}}
+        </ul>
+
+        {{#if hardware.length}}
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Hardware"}}</h3>
+        <ul class="mwd-list">
+          {{#each hardware}}<li class="mwd-row"><a data-action="openHardware" data-id="{{id}}"><img src="{{img}}" width="20" height="20" alt=""> {{name}}</a></li>{{/each}}
+        </ul>
+        {{/if}}
+      </div>
+    </div>
+  </section>
+
+  {{#unless isNpc}}
+  <section class="tab {{tabs.story}}" data-group="primary" data-tab="story">
+    <div class="mwd-columns">
+      <div class="mwd-col">
+        <h3 class="mwd-section">{{localize "MWD.Sheet.LifeModules"}}</h3>
+        <div class="mwd-form-grid">
+          <label>{{localize "MWD.Life.faction"}}<input type="text" name="system.details.lifeModules.faction" value="{{system.details.lifeModules.faction}}"></label>
+          <label>{{localize "MWD.Life.childhood"}}<input type="text" name="system.details.lifeModules.childhood" value="{{system.details.lifeModules.childhood}}"></label>
+          <label>{{localize "MWD.Life.education"}}<input type="text" name="system.details.lifeModules.education" value="{{system.details.lifeModules.education}}"></label>
+          <label>{{localize "MWD.Life.realLife"}}<input type="text" name="system.details.lifeModules.realLife" value="{{system.details.lifeModules.realLife}}"></label>
+        </div>
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Vital"}}</h3>
+        <div class="mwd-form-grid">
+          <label>{{localize "MWD.Sheet.Age"}}<input type="text" name="system.details.age" value="{{system.details.age}}"></label>
+          <label>{{localize "MWD.Sheet.HeightWeight"}}<input type="text" name="system.details.heightWeight" value="{{system.details.heightWeight}}"></label>
+        </div>
+      </div>
+      <div class="mwd-col">
+        <h3 class="mwd-section">{{localize "MWD.Sheet.Cues"}}
+          <span class="mwd-controls"><a data-action="addCue"><i class="fa-solid fa-plus"></i></a></span>
+        </h3>
+        <ol class="mwd-cues">
+          {{#each cues}}
+          <li><input type="text" name="system.details.cues.{{index}}" value="{{text}}"><a data-action="deleteCue" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></li>
+          {{/each}}
+        </ol>
+      </div>
+    </div>
+    <h3 class="mwd-section">{{localize "MWD.Sheet.Disposition"}}</h3>
+    {{formInput fields.details.fields.disposition enriched=enriched.disposition value=system.details.disposition name="system.details.disposition" toggled=true}}
+    <h3 class="mwd-section">{{localize "MWD.Sheet.History"}}</h3>
+    {{formInput fields.details.fields.history enriched=enriched.history value=system.details.history name="system.details.history" toggled=true}}
+    <h3 class="mwd-section">{{localize "MWD.Sheet.Personality"}}</h3>
+    {{formInput fields.details.fields.personality enriched=enriched.personality value=system.details.personality name="system.details.personality" toggled=true}}
+  </section>
+  {{/unless}}
+
+  <section class="tab {{tabs.notes}}" data-group="primary" data-tab="notes">
+    {{formInput fields.details.fields.notes enriched=enriched.notes value=system.details.notes name="system.details.notes" toggled=true}}
+  </section>
+  </div>
+</div>
